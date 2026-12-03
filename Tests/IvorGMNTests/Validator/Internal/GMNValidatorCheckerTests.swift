@@ -9,11 +9,11 @@ import XestiTools
 // found — `\slur` is `rangesetting ONLY`, so a `\slur` with no body is the
 // smallest issue that can be planted anywhere.
 //
-// FLIPPED IN PHASE 3. Five of these used to plant an undeclared `$variable`
-// instead. That is now `GMNParser.Error.unresolvableVariableReference`, thrown
-// where guidolib `YYABORT`s, so the traversal it was exercising had to be
-// re-stated over the issues that remain. `GMNParserVariableReferenceTests`
-// covers the same five positions on the parser side.
+// FLIPPED. Five of these used to plant an undeclared `$variable` instead. That
+// is now `GMNParser.Error.unresolvableVariableReference`, thrown where guidolib
+// `YYABORT`s, so the traversal it was exercising had to be re-stated over the
+// issues that remain. `GMNParserVariableReferenceTests` covers the same five
+// positions on the parser side.
 struct GMNValidatorCheckerTests {
 }
 

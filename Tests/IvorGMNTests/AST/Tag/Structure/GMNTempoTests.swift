@@ -39,11 +39,11 @@ extension GMNTempoTests {
 
     @Test
     func isRejectedWhenTheBpmCannotBeRead() {
-        // FLIPPED IN PHASE 3. A `bpm` that will not parse is still a
-        // well-typed string, so the normalizer cannot drop it and declining
-        // to promote was all that kept it. guidolib's own answer is to warn
-        // and render a tempo with no rate in it (`ARTempo::ParseBpm`), which
-        // is the loss this now refuses instead.
+        // FLIPPED. A `bpm` that will not parse is still a well-typed string, so
+        // the normalizer cannot drop it and declining to promote was all that
+        // kept it. guidolib's own answer is to warn and render a tempo with no
+        // rate in it (`ARTempo::ParseBpm`), which is the loss this now refuses
+        // instead.
         expectRejected("[\\tempo<\"Allegro\",\"quickish\">]",
                        .unreadableParameterValue(makeTagName("tempo")))
     }

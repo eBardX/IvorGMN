@@ -37,9 +37,9 @@ extension GMNValidatorIssueTests {
 
     @Test
     func everythingBlocks() throws {
-        // FLIPPED IN PHASE 4, replacing `nothingBlocks`. There is no
-        // `isBlocking` to ask any more: an issue is fatal by being an issue,
-        // so the question is only answerable through `validate(_:)`.
+        // FLIPPED, replacing `nothingBlocks`. There is no `isBlocking` to ask
+        // any more: an issue is fatal by being an issue, so the question is
+        // only answerable through `validate(_:)`.
         for input in ["[\\slur c]",
                       "[\\title<\"Prelude\">(c)]"] {
             let (validated, issues) = try GMNValidator().validate(normalizeScore(input))

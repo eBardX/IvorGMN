@@ -36,10 +36,10 @@ extension GMNRestFormatTests {
 
     @Test
     func itHasNoPositionalSlots() throws {
-        // FLIPPED IN PHASE 3 for the unnamed half. With no slots at all there
-        // is no name to bind a positional parameter to, so guidolib warns and
-        // `break`s (`ARMusicalTag.cpp:101–104`) — losing it. The tag used to
-        // stay generic around it; the score is refused now.
+        // FLIPPED for the unnamed half. With no slots at all there is no name
+        // to bind a positional parameter to, so guidolib warns and `break`s
+        // (`ARMusicalTag.cpp:101–104`) — losing it. The tag used to stay
+        // generic around it; the score is refused now.
         expectRejected("[\\restFormat<\"red\">]",
                        .unboundPositionalParameter(makeTagName("restFormat"),
                                                    index: 0))

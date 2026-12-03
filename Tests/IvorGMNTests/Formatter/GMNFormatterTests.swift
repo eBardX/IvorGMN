@@ -52,10 +52,9 @@ extension GMNFormatterTests {
                                 to: "[\\fBeam<\"1/16,1/4\",dx1=1hs>(c d)]")
     }
 
-    // FLIPPED IN PHASE 3. A required parameter that was never written used to
-    // keep the tag `.generic`, so `\oct` was echoed under its canonical name
-    // with nothing else changed. `checkRequired` is a rejection now, and a
-    // name guidolib does not dispatch is what is left to echo unchanged.
+    // FLIPPED. A required parameter that was never written used to keep the tag `.generic`, so
+    // `\oct` was echoed under its canonical name with nothing else changed. `checkRequired` is a
+    // rejection now, and a name guidolib does not dispatch is what is left to echo unchanged.
     @Test
     func format_canonical_anUndispatchedNameIsEchoedAsWritten() throws {
         try assertCanonicalizes("[\\bembel<curve=\"banana\"> c]",
@@ -336,10 +335,9 @@ extension GMNFormatterTests {
     // therefore *does* bind and emit positionally.
     @Test
     func format_canonical_newSystemEmitsCommonParametersPositionally() throws {
-        // CHANGED IN PHASE 4 — the body went away. `ARNewSystem` inherits the
-        // default `rangesetting = NO`, so guidolib strips the range with a
-        // warning and the validator now refuses it; nothing about which
-        // parameters bind positionally depends on the body.
+        // CHANGED — the body went away. `ARNewSystem` inherits the default `rangesetting = NO`, so
+        // guidolib strips the range with a warning and the validator now refuses it; nothing about
+        // which parameters bind positionally depends on the body.
         try assertCanonicalizes("[\\newSystem<color=\"red\"> c]",
                                 to: "[\\newSystem<\"red\"> c]")
     }
@@ -416,13 +414,11 @@ extension GMNFormatterTests {
                                 to: "[\\slurBegin c d \\slurEnd]")
     }
 
-    // CHANGED IN PHASE 4, and not as the plan expected. `tempo` and `bpm`
-    // are slots 0 and 1 of `kARTempoParams`, so the positional prefix itself
-    // is canonical (rule 2) — but `bpm` is declared `S`, and `ARTempo` reads
-    // it with `getParameter<TagParameterString>` (`ARTempo.cpp:85`). A bare
-    // `120` is a `TagParameterInt`, which that `dynamic_cast` returns null
-    // for, so guidolib ignores it outright. It is an inert parameter and the
-    // normalizer's repair step drops it.
+    // CHANGED, and not as expected. `tempo` and `bpm` are slots 0 and 1 of `kARTempoParams`, so the
+    // positional prefix itself is canonical (rule 2) — but `bpm` is declared `S`, and `ARTempo`
+    // reads it with `getParameter<TagParameterString>` (`ARTempo.cpp:85`). A bare `120` is a
+    // `TagParameterInt`, which that `dynamic_cast` returns null for, so guidolib ignores it
+    // outright. It is an inert parameter and the normalizer's repair step drops it.
     //
     // The surviving `"Allegro"` keeps its positional spelling because the
     // shortened list still binds it to `tempo`.
@@ -457,12 +453,10 @@ extension GMNFormatterTests {
                                 to: "[\\staccato<position=\"above\">(c d)]")
     }
 
-    // CHANGED IN PHASE 4. `kARStaccatoParams` has no slot that accepts a
-    // float, so `TagParameterMap::get<T>`'s `dynamic_cast` reduces `0.5` to
-    // null and guidolib reads the tag as a bare `\staccato`. The
-    // normalizer's repair step drops the inert parameter and logs it as a
-    // `Change`. `\staccato` itself is still untyped — this is the repair
-    // acting on the `.generic` lane.
+    // CHANGED. `kARStaccatoParams` has no slot that accepts a float, so `TagParameterMap::get<T>`'s
+    // `dynamic_cast` reduces `0.5` to null and guidolib reads the tag as a bare `\staccato`. The
+    // normalizer's repair step drops the inert parameter and logs it as a `Change`. `\staccato`
+    // itself is still untyped — this is the repair acting on the `.generic` lane.
     @Test
     func format_canonical_rangeWithParametersForm() throws {
         try assertCanonicalizes("[\\staccato<0.5>(c d)]",
@@ -493,10 +487,9 @@ extension GMNFormatterTests {
     // round-trip.
     @Test
     func format_canonical_referenceInTagParameterPosition() throws {
-        // CHANGED IN PHASE 4 — the body went away, for the same reason as
-        // `newSystemEmitsCommonParametersPositionally`: `ARTempo` takes the
-        // default `rangesetting = NO`. The substitution under test is in the
-        // parameter list either way.
+        // CHANGED — the body went away, for the same reason as
+        // `newSystemEmitsCommonParametersPositionally`: `ARTempo` takes the default `rangesetting =
+        // NO`. The substitution under test is in the parameter list either way.
         try assertCanonicalizes("$x = \"Allegro\";\n[\\tempo<$x> c]",
                                 to: "$x = \"Allegro\";\n[\\tempo<\"Allegro\"> c]")
     }
@@ -508,10 +501,9 @@ extension GMNFormatterTests {
     // `\tempo` guidolib reads as having no tempo at all, which is exactly what
     // guidolib does with it.
     //
-    // FLIPPED IN PHASE 3: what that left is a `\tempo` missing its required
-    // `tempo`, which is now a rejection rather than something to echo. The
-    // reading order is unchanged and is what the rejection depends on —
-    // substitute, judge, and only then refuse.
+    // FLIPPED: what that left is a `\tempo` missing its required `tempo`, which is now a rejection
+    // rather than something to echo. The reading order is unchanged and is what the rejection
+    // depends on — substitute, judge, and only then refuse.
     @Test
     func format_canonical_referenceInTagParameterPositionIsJudgedAfterSubstitution() {
         expectRejected("$x = 120;\n[\\tempo<$x>(c)]",
@@ -680,11 +672,10 @@ extension GMNFormatterTests {
     // `"on"` is written third, so it binds to slot 2 — `autoMeasuresNum` —
     // and the payload restates it under that name.
     //
-    // CHANGED IN PHASE 3. The input was
-    // `[\meter<hidden="on",dx=2hs,"4/4"> c]`, which binds `"4/4"` to
-    // `autoMeasuresNum` and leaves the required `type` missing; the tag used
-    // to stay generic and echo as written, and the score is refused now.
-    // Writing `type` first keeps the same lesson with a tag that survives.
+    // CHANGED. The input was `[\meter<hidden="on",dx=2hs,"4/4"> c]`, which binds `"4/4"` to
+    // `autoMeasuresNum` and leaves the required `type` missing; the tag used to stay generic and
+    // echo as written, and the score is refused now. Writing `type` first keeps the same lesson
+    // with a tag that survives.
     @Test
     func format_canonical_trailingUnnamedParameterBindsByWrittenIndex() throws {
         try assertCanonicalizes("[\\meter<\"4/4\",dx=2hs,\"on\"> c]",

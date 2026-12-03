@@ -24,10 +24,10 @@ extension GMNValidatorTests {
 
     @Test
     func validate_anyIssueLeavesIsValidatedFalse() throws {
-        // FLIPPED IN PHASE 4, and this is the assertion the phase exists for.
-        // It read `validate_everyIssueStillValidates`: nothing blocked, so a
-        // score came back validated whatever it carried. There is no grading
-        // now — being an issue is what makes an issue fatal.
+        // FLIPPED, and this is the central assertion. It read
+        // `validate_everyIssueStillValidates`: nothing blocked, so a score came
+        // back validated whatever it carried. There is no grading now — being
+        // an issue is what makes an issue fatal.
         let (validated, issues) = try validate("[ \\slur ]")
 
         #expect(issues == [.missingTagBody(makeTagName("slur"))])

@@ -58,10 +58,10 @@ extension GMNTagTemplateRegistryTests {
 
     @Test
     func commonParametersAreSlotsOnlyWhereGuidolibPutsThem() throws {
-        // The plan's invariant was "`kCommonParams` never appears in any
-        // `slots`". guidolib does not honor it, in two separate ways, and
-        // both are pinned here because both change what the formatter may
-        // emit unnamed.
+        // The intended invariant was "`kCommonParams` never appears in any
+        // `slots`". guidolib does not honor it, in two separate ways, and both
+        // are pinned here because both change what the formatter may emit
+        // unnamed.
         //
         //   - **Inherited**: `ARMusicalTag::getParamsStr()` returns
         //     `kCommonParams` itself (`ARMusicalTag.h:61`), so a class that

@@ -51,8 +51,8 @@ extension GMNDotFormatTests {
         // parameter has nowhere to bind — unlike `\headsLeft`, whose slots
         // are the inherited `kCommonParams`.
         //
-        // FLIPPED IN PHASE 3 for the unnamed half: the tag used to stay
-        // generic around the parameter, and the score is refused now.
+        // FLIPPED for the unnamed half: the tag used to stay generic around the
+        // parameter, and the score is refused now.
         expectRejected("[\\dotFormat<\"red\">]",
                        .unboundPositionalParameter(makeTagName("dotFormat"),
                                                    index: 0))

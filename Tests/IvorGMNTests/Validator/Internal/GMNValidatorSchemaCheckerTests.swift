@@ -94,12 +94,11 @@ extension GMNValidatorSchemaCheckerTests {
 
     @Test
     func aScoreWithIssuesDoesNotFormat() throws {
-        // FLIPPED IN PHASE 4, and it is the assertion this plan exists to
-        // reverse. It read `aScoreWithIssuesStillFormats` on the argument
-        // that guidolib warns on a `rangesetting` mismatch and renders the
-        // score anyway — true of guidolib, and not what this library is for.
-        // Formatting requires a validated score, and an issue is now enough
-        // to withhold that.
+        // FLIPPED, and it is the central reversal. It read
+        // `aScoreWithIssuesStillFormats` on the argument that guidolib warns on
+        // a `rangesetting` mismatch and renders the score anyway — true of
+        // guidolib, and not what this library is for. Formatting requires a
+        // validated score, and an issue is now enough to withhold that.
         let (parsed, _) = try GMNParser().parse(Data("[\\slur c]".utf8))
         let (normalized, _) = GMNNormalizer().normalize(parsed)
         let (validated, issues) = try GMNValidator().validate(normalized)
@@ -155,9 +154,9 @@ extension GMNValidatorSchemaCheckerTests {
 
     @Test
     func everythingReachingTheValidatorBlocks() throws {
-        // FLIPPED IN PHASE 4, replacing `nothingReachingTheValidatorBlocks`.
-        // The two remaining issues are a `\slur` scoping nothing and a
-        // `\title` scoping something; both now withhold validation.
+        // FLIPPED, replacing `nothingReachingTheValidatorBlocks`. The two
+        // remaining issues are a `\slur` scoping nothing and a `\title` scoping
+        // something; both now withhold validation.
         for input in ["[\\slur c]",
                       "[\\title<\"Prelude\">(c)]"] {
             let (validated, issues) = try GMNValidator().validate(normalizeScore(input))
