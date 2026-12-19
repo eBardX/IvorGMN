@@ -485,8 +485,8 @@ extension GMNNormalizerEditorTests {
 
     @Test
     func editScore_keepsAParameterMatchingASecondRead() throws {
-        // FLIPPED IN PHASE 2 — the parameter survives as it always did, but
-        // the tag it belongs to is typed now rather than stranded.
+        // FLIPPED — the parameter survives as it always did, but the tag it belongs to is typed now
+        // rather than stranded.
         //
         // `ARKey` reads `key` as a string *and*, failing that, as an integer
         // (`ARKey.cpp:88–96`), so a bare number there is not inert. The

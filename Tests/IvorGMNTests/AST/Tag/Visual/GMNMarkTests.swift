@@ -36,10 +36,10 @@ extension GMNMarkTests {
 
     @Test
     func anUnreadableEnclosureIsRejected() {
-        // FLIPPED IN PHASE 3. guidolib renders an unregistered enclosure as
-        // none, so reading it that way would be semantically faithful — and
-        // would still discard what was written. The tag used to stay generic
-        // around it; discarding is what the score is now refused for.
+        // FLIPPED. guidolib renders an unregistered enclosure as none, so
+        // reading it that way would be semantically faithful — and would still
+        // discard what was written. The tag used to stay generic around it;
+        // discarding is what the score is now refused for.
         expectRejected("[\\mark<\"A\",\"hexagon\">]",
                        .unreadableParameterValue(makeTagName("mark")))
     }

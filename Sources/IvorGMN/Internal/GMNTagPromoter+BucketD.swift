@@ -3,7 +3,7 @@
 // Bucket D's dispatch arms — the visual and textual tags, the last of the 59
 // payloads.
 //
-// A file of its own for the same reason `GMNTagPromoter.BucketC.swift` is one:
+// A file of its own for the same reason `GMNTagPromoter+BucketC.swift` is one:
 // `GMNTagPromoter.swift` is close to SwiftLint's `file_length`, and
 // `promoteBucketD(_:_:_:_:_:)` is `internal` rather than `private` because it
 // is called from there.

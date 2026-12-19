@@ -114,11 +114,11 @@ extension GMNArticulationTests {
 
     @Test
     func isRejectedWhenThePositionIsOutsideTheVocabulary() {
-        // FLIPPED IN PHASE 3. `ARArticulation` warns and leaves
-        // `kDefaultPosition`, so guidolib cannot tell this from an absent
-        // `position`. Promoting would let the formatter silently drop what was
-        // written and the parser never discards, so the tag used to stay
-        // generic with the value intact; the score is refused now.
+        // FLIPPED. `ARArticulation` warns and leaves `kDefaultPosition`, so
+        // guidolib cannot tell this from an absent `position`. Promoting would
+        // let the formatter silently drop what was written and the parser never
+        // discards, so the tag used to stay generic with the value intact; the
+        // score is refused now.
         expectRejected("[\\accent<position=\"sideways\">(c)]",
                        .unreadableParameterValue(makeTagName("accent")))
     }

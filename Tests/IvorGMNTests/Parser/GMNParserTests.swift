@@ -872,12 +872,11 @@ extension GMNParserTests {
 
     @Test
     func symbolReference_toUndeclaredVariable_isTheOtherError() throws {
-        // FLIPPED IN PHASE 3. An undeclared name used to be the validator's
-        // to report; it is now rejected here too, as a *different* error.
-        // The two are worth keeping apart — this one is about a declared
-        // variable that cannot supply symbols, and it is a defect only in
-        // symbol position, whereas an unanswered name is a defect anywhere.
-        // `GMNParserVariableReferenceTests` covers the other.
+        // FLIPPED. An undeclared name used to be the validator's to report; it is now rejected here
+        // too, as a *different* error. The two are worth keeping apart — this one is about a
+        // declared variable that cannot supply symbols, and it is a defect only in symbol position,
+        // whereas an unanswered name is a defect anywhere. `GMNParserVariableReferenceTests` covers
+        // the other.
         #expect(throws: GMNParser.Error.unresolvableVariableReference("nope")) {
             try GMNParser().parse(Data("[ $nope c ]".utf8))
         }

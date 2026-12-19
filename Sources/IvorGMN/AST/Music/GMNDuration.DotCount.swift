@@ -14,20 +14,7 @@ extension GMNDuration {
     /// Guido Music Notation recognizes exactly one, two, or three dots — zero
     /// dots isn’t a `DotCount` value at all; it’s the absence of a
     /// ``GMNDuration/dots``.
-    public struct DotCount: UIntRepresentable {
-
-        // MARK: Public Type Methods
-
-        /// Returns a Boolean value indicating whether the provided value is
-        /// a valid dot count.
-        ///
-        /// - Parameter uintValue:   The value to validate.
-        ///
-        /// - Returns:  `true` if the value is in the range 1...3; otherwise,
-        ///             `false`.
-        public static func isValid(_ uintValue: UInt) -> Bool {
-            (1...3).contains(uintValue)
-        }
+    public struct DotCount {
 
         // MARK: Public Initializers
 
@@ -48,4 +35,27 @@ extension GMNDuration {
         /// The unsigned integer value of this dot count.
         public let uintValue: UInt
     }
+}
+
+// MARK: -
+
+extension GMNDuration.DotCount {
+
+    // MARK: Public Type Methods
+
+    /// Returns a Boolean value indicating whether the provided value is
+    /// a valid dot count.
+    ///
+    /// - Parameter uintValue:   The value to validate.
+    ///
+    /// - Returns:  `true` if the value is in the range 1...3; otherwise,
+    ///             `false`.
+    public static func isValid(_ uintValue: UInt) -> Bool {
+        (1...3).contains(uintValue)
+    }
+}
+
+// MARK: - UIntRepresentable
+
+extension GMNDuration.DotCount: UIntRepresentable {
 }

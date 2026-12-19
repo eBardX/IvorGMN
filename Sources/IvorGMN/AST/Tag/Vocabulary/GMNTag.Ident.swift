@@ -12,7 +12,7 @@ extension GMNTag {
     /// Any unsigned integer is a valid identifier, including `0`: `\tag:0`
     /// is legal, and `0` is preserved distinctly from an absent identifier
     /// (`nil`).
-    public struct Ident: UIntRepresentable {
+    public struct Ident {
 
         // MARK: Public Initializers
 
@@ -31,4 +31,9 @@ extension GMNTag {
         /// The unsigned integer value of this tag identifier.
         public let uintValue: UInt
     }
+}
+
+// MARK: - UIntRepresentable
+
+extension GMNTag.Ident: UIntRepresentable {
 }

@@ -65,11 +65,11 @@ extension GMNKeyTests {
 
     @Test
     func promotesWhenTheKeyIsWrittenAsANumber() throws {
-        // FLIPPED IN PHASE 2. The template declares the slot `S`, so a bare
-        // number looks inert against it, and this tag used to stay generic
-        // with nothing reported. `ARKey::setTagParameters` reads `key` a
-        // second time as a `TagParameterInt` when the string read comes back
-        // null (`ARKey.cpp:88–96`), so the number really does set a key.
+        // FLIPPED. The template declares the slot `S`, so a bare number looks
+        // inert against it, and this tag used to stay generic with nothing
+        // reported. `ARKey::setTagParameters` reads `key` a second time as a
+        // `TagParameterInt` when the string read comes back null
+        // (`ARKey.cpp:88–96`), so the number really does set a key.
         guard case let .key(key) = try normalizedTag("[\\key<2> c]")
         else {
             Issue.record("Expected key tag")

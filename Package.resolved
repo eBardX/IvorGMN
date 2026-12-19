@@ -1,5 +1,5 @@
 {
-  "originHash" : "b419b1e0d57acb736e2f488ebbea28afa592b266d3033eb70cd2e553158936cb",
+  "originHash" : "09a9dfa7e28b93bfca582e4227a2ddc3b47d6a1d5ac0661c74a686452990e930",
   "pins" : [
     {
       "identity" : "xestitokens",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/eBardX/XestiTools.git",
       "state" : {
-        "revision" : "35a4c43dde224aadcadad66dac7a35104537694d",
-        "version" : "10.0.0"
+        "revision" : "3dee54dd2f6b8732705e97ef9e3e1288d61002c9",
+        "version" : "10.1.0"
       }
     }
   ],

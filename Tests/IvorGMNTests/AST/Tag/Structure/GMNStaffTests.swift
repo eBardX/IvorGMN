@@ -54,10 +54,10 @@ extension GMNStaffTests {
 
     @Test
     func promotesWhenTheIdIsWrittenAsAString() throws {
-        // FLIPPED IN PHASE 2. `ARStaff` reads `id` as an integer and then as
-        // a string (`ARStaff.cpp:50–64`), so a string spelling is not inert
-        // and declining to promote was the only way to keep it. It is now
-        // carried in the payload instead.
+        // FLIPPED. `ARStaff` reads `id` as an integer and then as a string
+        // (`ARStaff.cpp:50–64`), so a string spelling is not inert and
+        // declining to promote was the only way to keep it. It is now carried
+        // in the payload instead.
         guard case let .staff(staff) = try normalizedTag("[\\staff<\"upper\">]")
         else {
             Issue.record("Expected staff tag")

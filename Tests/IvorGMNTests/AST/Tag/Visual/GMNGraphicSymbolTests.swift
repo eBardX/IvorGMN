@@ -18,13 +18,13 @@ extension GMNGraphicSymbolTests {
 
     @Test
     func anIllTypedWidthIsDropped() throws {
-        // FLIPPED IN PHASE 2. `w` was exempted from the inert-parameter
-        // repair as one of four names guidolib was thought to read under two
-        // C++ types. Per class it reads it under one: `ARSymbol::getFixedWidth`
-        // takes a `TagParameterInt` and nothing else (`ARSymbol.cpp:36`), and
-        // the two types the grep saw were `ARPageFormat`'s float and this
-        // class's int. A string here is inert, so it goes, and the tag
-        // promotes on what is left.
+        // FLIPPED. `w` was exempted from the inert-parameter repair as one of
+        // four names guidolib was thought to read under two C++ types. Per
+        // class it reads it under one: `ARSymbol::getFixedWidth` takes a
+        // `TagParameterInt` and nothing else (`ARSymbol.cpp:36`), and the two
+        // types the grep saw were `ARPageFormat`'s float and this class's int.
+        // A string here is inert, so it goes, and the tag promotes on what is
+        // left.
         guard case let .graphicSymbol(symbol) = try normalizedTag("[\\symbol<\"a.png\",w=\"wide\">]")
         else {
             Issue.record("Expected graphic symbol tag")

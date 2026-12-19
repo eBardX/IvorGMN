@@ -50,9 +50,6 @@ extension GMNValidator.Checker {
                 _checkSymbols(segment.symbols)
             }
 
-        case let .tag(tag):
-            _checkTag(tag)
-
         // A `$variable` reference is settled at the parser, which rejects one
         // no declaration answers (`GMNParser.Error`), and splicing it in is
         // not implemented anywhere in IvorGMN. Neither is anything this can
@@ -62,6 +59,9 @@ extension GMNValidator.Checker {
              .tablature,
              .variable:
             break
+
+        case let .tag(tag):
+            _checkTag(tag)
         }
     }
 

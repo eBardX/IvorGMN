@@ -12,12 +12,12 @@ struct GMNAccoladeTests {
 extension GMNAccoladeTests {
     @Test
     func aStringIdentifierIsDroppedAsInert() {
-        // FLIPPED IN PHASE 2. `id` was exempted from the inert-parameter
-        // repair as one of four names guidolib was thought to read under two
-        // C++ types. `ARAccolade` does declare both `getIDString()` and
-        // `getIDInt()` (`ARAccolade.h:57–58`), but only the int accessor has a
-        // caller (`GRAccolade.cpp:92`), so the string read is dead code and a
-        // string here is inert like any other.
+        // FLIPPED. `id` was exempted from the inert-parameter repair as one of
+        // four names guidolib was thought to read under two C++ types.
+        // `ARAccolade` does declare both `getIDString()` and `getIDInt()`
+        // (`ARAccolade.h:57–58`), but only the int accessor has a caller
+        // (`GRAccolade.cpp:92`), so the string read is dead code and a string
+        // here is inert like any other.
         //
         // Dropping a *required* parameter is the right answer even so: what
         // guidolib does with `id="brace"` is fall back to `0`, which is

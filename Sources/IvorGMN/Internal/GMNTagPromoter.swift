@@ -247,15 +247,15 @@ extension GMNTagPromoter {
         let kind: GMNBarLine.Kind
 
         switch name.stringValue {
+        case "|",
+             "bar":
+            kind = .single
+
         case "doubleBar":
             kind = .double
 
         case "endBar":
             kind = .final
-
-        case "|",
-             "bar":
-            kind = .single
 
         default:
             return nil
@@ -505,12 +505,12 @@ extension GMNTagPromoter {
         let kind: GMNLayoutBreak.Kind
 
         switch name.stringValue {
-        case "newPage":
-            kind = .newPage
-
         case "newLine",
              "newSystem":
             kind = .newSystem
+
+        case "newPage":
+            kind = .newPage
 
         default:
             return nil

@@ -35,12 +35,12 @@ extension GMNSlurTests {
 
     @Test
     func anHWrittenAsSomethingOtherThanALengthIsDropped() throws {
-        // FLIPPED IN PHASE 2. `h` was exempted from the inert-parameter
-        // repair as one of four names guidolib was thought to read under two
-        // C++ types. `ARBowing` reads it as a `TagParameterFloat` and nothing
-        // else (`ARBowing.cpp:96`), matching the template's `U`; the second
-        // type the grep saw belonged to `ARSymbol`. A string here is inert, so
-        // it goes, and the slur promotes with no apex height.
+        // FLIPPED. `h` was exempted from the inert-parameter repair as one of
+        // four names guidolib was thought to read under two C++ types.
+        // `ARBowing` reads it as a `TagParameterFloat` and nothing else
+        // (`ARBowing.cpp:96`), matching the template's `U`; the second type the
+        // grep saw belonged to `ARSymbol`. A string here is inert, so it goes,
+        // and the slur promotes with no apex height.
         guard case let .slur(slur) = try normalizedTag("[\\slur<h=\"2\">(c d)]")
         else {
             Issue.record("Expected slur tag")
@@ -140,14 +140,13 @@ extension GMNSlurTests {
 
     @Test
     func theCurveParseIsOpenSoAnUnrecognizedValueIsRejected() {
-        // FLIPPED IN PHASE 3. `ARBowing`'s `curve` has no third state — only
-        // the exact string `down` is down and everything else is up
-        // (`ARBowing.cpp:80–92`) — so promoting `banana` would be
-        // semantically faithful and would also silently substitute `up` for
-        // what the author wrote. The parser does not rewrite, so the tag
-        // used to stay generic with the value intact and the validator
-        // reported it; it is refused outright now, exactly as an unreadable
-        // `position` is.
+        // FLIPPED. `ARBowing`'s `curve` has no third state — only the exact
+        // string `down` is down and everything else is up
+        // (`ARBowing.cpp:80–92`) — so promoting `banana` would be semantically
+        // faithful and would also silently substitute `up` for what the author
+        // wrote. The parser does not rewrite, so the tag used to stay generic
+        // with the value intact and the validator reported it; it is refused
+        // outright now, exactly as an unreadable `position` is.
         expectRejected("[\\slur<curve=\"banana\">(c d)]",
                        .unreadableParameterValue(makeTagName("slur")))
     }
