@@ -67,6 +67,13 @@ extension GMNHarmonyTests {
     }
 
     @Test
+    func init_fromBindingRequiresText() {
+        #expect(GMNHarmony(ident: nil,
+                           binding: makeBinding("harmony"),
+                           body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredText() {
         expectRejected("[\\harmony]",
                        .missingRequiredParameter(makeTagName("harmony"), "text"))

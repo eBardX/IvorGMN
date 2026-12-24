@@ -36,6 +36,13 @@ extension GMNUnitsTests {
     }
 
     @Test
+    func init_fromBindingRequiresType() {
+        #expect(GMNUnits(ident: nil,
+                         binding: makeBinding("units"),
+                         body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredType() {
         expectRejected("[\\units]",
                        .missingRequiredParameter(makeTagName("units"), "type"))

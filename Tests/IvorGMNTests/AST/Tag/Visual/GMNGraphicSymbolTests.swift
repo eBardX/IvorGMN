@@ -79,6 +79,13 @@ extension GMNGraphicSymbolTests {
     }
 
     @Test
+    func init_fromBindingRequiresFile() {
+        #expect(GMNGraphicSymbol(ident: nil,
+                                 binding: makeBinding("symbol"),
+                                 body: []) == nil)
+    }
+
+    @Test
     func thePositionVocabularyIsOpen() throws {
         // A different vocabulary from the articulations' `above`/`below`:
         // `GRSymbol.cpp:185–189` reads `top`, `bot`, and `bottom` and treats

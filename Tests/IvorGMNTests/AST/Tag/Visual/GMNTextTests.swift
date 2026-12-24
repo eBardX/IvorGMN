@@ -72,6 +72,14 @@ extension GMNTextTests {
     }
 
     @Test
+    func init_fromBindingRequiresText() {
+        #expect(GMNText(ident: nil,
+                        binding: makeBinding("text"),
+                        kind: .text,
+                        body: []) == nil)
+    }
+
+    @Test
     func promotesTheWholeTemplate() throws {
         guard case let .text(text) = try normalizedTag("[\\text<\"hi\",-2hs,\"cb\",14pt>(c)]")
         else {

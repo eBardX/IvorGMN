@@ -27,8 +27,8 @@ public struct GMNRepeat {
 
     // MARK: Public Initializers
 
-    /// Creates a new repeat mark with the provided identifier, kind, measure-
-    /// numbering parameters, appearance, and body.
+    /// Creates a new repeat mark with the provided identifier, kind,
+    /// measure-numbering parameters, appearance, and body.
     ///
     /// - Parameter ident:          The numeric identifier written after this
     ///                             tag’s name. Defaults to `nil`.
@@ -77,8 +77,9 @@ public struct GMNRepeat {
 
     /// The symbols scoped to this tag, or empty if none were written.
     ///
-    /// Only a `\repeatEnd` may carry one: its range setting is `RANGEDC`,
-    /// while a `\repeatBegin` is `NO`. The field exists on both so a malformed
+    /// Only a `\repeatEnd` may carry one: its range setting is
+    /// ``GMNTag/RangeSetting/either``, while that of a `\repeatBegin` is
+    /// ``GMNTag/RangeSetting/no``. The field exists on both so a malformed
     /// score still round-trips what was written; reporting it is the
     /// validator’s job.
     ///

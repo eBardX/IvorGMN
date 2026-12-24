@@ -36,6 +36,13 @@ extension GMNClefTests {
     }
 
     @Test
+    func init_fromBindingRequiresType() {
+        #expect(GMNClef(ident: nil,
+                        binding: makeBinding("clef"),
+                        body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredType() {
         expectRejected("[\\clef]",
                        .missingRequiredParameter(makeTagName("clef"), "type"))

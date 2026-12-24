@@ -43,6 +43,13 @@ extension GMNOctavaTests {
         #expect(octava.offset == -2)
     }
 
+    @Test
+    func init_fromBindingRequiresOffset() {
+        #expect(GMNOctava(ident: nil,
+                          binding: makeBinding("octava"),
+                          body: []) == nil)
+    }
+
     @Test(arguments: ["oct", "octava"])
     func promotesFromEitherName(_ name: String) throws {
         guard case let .octava(octava) = try normalizedTag("[\\\(name)<1>(c d)]")

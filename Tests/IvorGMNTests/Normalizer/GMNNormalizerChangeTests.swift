@@ -30,6 +30,14 @@ extension GMNNormalizerChangeTests {
     }
 
     @Test
+    func message_droppedInertParameter() {
+        let change = GMNNormalizer.Change.droppedInertParameter(makeTagName("beam"), "size")
+
+        #expect(change.message.contains("beam"))
+        #expect(change.message.contains("size"))
+    }
+
+    @Test
     func message_droppedParameterUnit() {
         let change = GMNNormalizer.Change.droppedParameterUnit(makeTagName("beam"), "size")
 

@@ -41,6 +41,13 @@ extension GMNInstrumentTests {
     }
 
     @Test
+    func init_fromBindingRequiresName() {
+        #expect(GMNInstrument(ident: nil,
+                              binding: makeBinding("instrument"),
+                              body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredName() {
         expectRejected("[\\instrument]",
                        .missingRequiredParameter(makeTagName("instrument"), "name"))
@@ -80,5 +87,21 @@ extension GMNInstrumentTests {
         }
 
         #expect(instrument.repeats == "on")
+    }
+
+    @Test
+    func roundTripsAutopos() throws {
+        let input = "[\\instrument<\"Horn\",autopos=\"on\">]"
+
+        guard case let .instrument(instrument) = try normalizedTag(input)
+        else {
+            Issue.record("Expected instrument tag")
+            return
+        }
+
+        #expect(instrument.autopos == "on")
+
+        try assertCanonicalizes(input,
+                                to: input)
     }
 }

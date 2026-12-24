@@ -36,6 +36,13 @@ extension GMNStaffTests {
     }
 
     @Test
+    func init_fromBindingRequiresId() {
+        #expect(GMNStaff(ident: nil,
+                         binding: makeBinding("staff"),
+                         body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredId() {
         expectRejected("[\\staff]",
                        .missingRequiredParameter(makeTagName("staff"), "id"))

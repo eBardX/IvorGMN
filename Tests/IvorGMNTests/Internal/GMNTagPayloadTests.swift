@@ -58,12 +58,10 @@ extension GMNTagPayloadTests {
     func namedParameters_ownFieldWinsOverAppearance() {
         // `merging` keeps the payload's own value, so a field and a common
         // parameter of the same name cannot produce two entries.
-        let payload = GMNSlur(curve: .up,
-                              span: .whole,
-                              appearance: GMNTag.Appearance(color: "red"))
-        let names = payload?.namedParameters.compactMap(\.name?.stringValue)
+        let payload = GMNColor(color: "red",
+                               appearance: GMNTag.Appearance(color: "blue"))
 
-        #expect(names?.count == names.map { Set($0).count })
+        #expect(payload.namedParameters == [makeTagParameter("color", .string("red"))])
     }
 
     @Test

@@ -9,6 +9,7 @@ internal typealias ParseNoteResult = (pitch: ParsePitchResult, duration: ParseDu
 internal typealias ParsePitchResult = (name: GMNPitch.Name, accidental: GMNPitch.Accidental?, octave: GMNPitch.Octave?)
 internal typealias ParseRestResult = (String, duration: ParseDurationResult?)
 internal typealias ParseTablatureResult = (tabString: UInt, fret: (value: String, unrecognizedEscape: String?), duration: ParseDurationResult?)
+internal typealias SplitTagNameIdentResult = (name: GMNTag.Name, ident: GMNTag.Ident?)
 
 // MARK: Internal Functions
 
@@ -40,6 +41,13 @@ internal func convertString(_ tidyInput: Substring) -> (value: String, unrecogni
     }
 
     return delimiterSeen && !reader.hasMore ? (cvtValue, unrecognizedEscape) : nil
+}
+
+// `input` with every Windows line ending ("\r\n") as a plain newline. Swift
+// reads "\r\n" as one character, equal to neither "\n" nor "\r", so no
+// token rule would match it.
+internal func normalizeLineEndings(_ input: String) -> String {
+    String(input.map { $0 == "\r\n" ? "\n" : $0 })
 }
 
 internal func parseDuration(_ tidyInput: Substring) -> ParseDurationResult? {
@@ -115,7 +123,7 @@ internal func parseDuration(_ tidyInput: Substring) -> ParseDurationResult? {
 }
 
 internal func parseNote(_ tidyInput: Substring) -> ParseNoteResult? {
-    let result = tidyInput.splitBeforeFirst(durationCS)
+    let result = _stripWhitespace(tidyInput).splitBeforeFirst(durationCS)
     let ptext = result.head
 
     guard let pitch = parsePitch(ptext)
@@ -124,7 +132,10 @@ internal func parseNote(_ tidyInput: Substring) -> ParseNoteResult? {
     guard let dtext = result.tail
     else { return (pitch, nil) }
 
-    return (pitch, parseDuration(dtext))
+    guard let duration = parseDuration(dtext)
+    else { return nil }
+
+    return (pitch, duration)
 }
 
 internal func parsePitch(_ tidyInput: Substring) -> ParsePitchResult? {
@@ -160,7 +171,7 @@ internal func parsePitch(_ tidyInput: Substring) -> ParsePitchResult? {
 }
 
 internal func parseRest(_ tidyInput: Substring) -> ParseRestResult? {
-    let result = tidyInput.splitBeforeFirst(durationCS)
+    let result = _stripWhitespace(tidyInput).splitBeforeFirst(durationCS)
     let rtext = _stripVestigialCount(result.head)
 
     guard let rest = (rtext == "_" ? String(rtext) : nil)
@@ -169,38 +180,49 @@ internal func parseRest(_ tidyInput: Substring) -> ParseRestResult? {
     guard let dtext = result.tail
     else { return (rest, nil) }
 
-    return (rest, parseDuration(dtext))
+    guard let duration = parseDuration(dtext)
+    else { return nil }
+
+    return (rest, duration)
 }
 
 internal func parseTablature(_ tidyInput: Substring) -> ParseTablatureResult? {
     guard tidyInput.hasPrefix("s")
     else { return nil }
 
-    let result1 = tidyInput.dropFirst().splitBeforeFirst(durationCS)
-    let result2 = result1.head.splitBeforeFirst(":")
+    // The fret has to be read before looking for a duration, because it may
+    // itself contain the characters that start one (`s1:1/2:/4`).
+    let result = tidyInput.dropFirst().splitBeforeFirst(":")
 
-    guard let tabString = UInt(result2.head),
-          let ftext = result2.tail,
-          let fret = _convertFret(ftext)
+    guard let tabString = UInt(result.head),
+          let ftext = result.tail,
+          let (fret, rest) = _convertFret(ftext)
     else { return nil }
 
-    guard let dtext = result1.tail
+    let dtext = _stripWhitespace(rest)
+
+    guard !dtext.isEmpty
     else { return (tabString, fret, nil) }
 
-    return (tabString, fret, parseDuration(dtext))
+    guard let duration = parseDuration(dtext)
+    else { return nil }
+
+    return (tabString, fret, duration)
 }
 
-internal func splitTagNameIdent(_ tidyInput: Substring) -> (GMNTag.Name, GMNTag.Ident?) {
+// Returns `nil` if an identifier was written but is too large to represent.
+internal func splitTagNameIdent(_ tidyInput: Substring) -> SplitTagNameIdentResult? {
     let result = tidyInput.splitBeforeFirst(":")
     let nameText = result.head.hasPrefix("\\") ? result.head.dropFirst() : result.head
     let name = GMNTag.Name(String(nameText))
 
-    if let itext = result.tail?.dropFirst(),
-       let identValue = UInt(itext) {
-        return (name, GMNTag.Ident(identValue))
-    }
+    guard let itext = result.tail?.dropFirst()
+    else { return (name, nil) }
 
-    return (name, nil)
+    guard let identValue = UInt(itext)
+    else { return nil }
+
+    return (name, GMNTag.Ident(identValue))
 }
 
 // MARK: Private Type Aliases
@@ -272,7 +294,9 @@ private func _convertEscapedCharacter(_ reader: inout SequenceReader<Substring>)
     }
 }
 
-private func _convertFret(_ tidyInput: Substring) -> (value: String, unrecognizedEscape: String?)? {
+// Reads a delimited fret, returning it along with whatever follows its closing
+// delimiter.
+private func _convertFret(_ tidyInput: Substring) -> (fret: (value: String, unrecognizedEscape: String?), rest: Substring)? {
     var reader = SequenceReader<Substring>(tidyInput)
 
     guard let delimiter = reader.read()
@@ -294,7 +318,13 @@ private func _convertFret(_ tidyInput: Substring) -> (value: String, unrecognize
         } else if chr != delimiter {
             cvtValue.append(chr)
         } else {
-            return (cvtValue, unrecognizedEscape)
+            var rest: Substring = ""
+
+            while let chr = reader.read() {
+                rest.append(chr)
+            }
+
+            return ((cvtValue, unrecognizedEscape), rest)
         }
     }
 
@@ -353,4 +383,13 @@ private func _stripVestigialCount(_ tidyInput: Substring) -> Substring {
     cleanInput.removeSubrange(openIndex...closeIndex)
 
     return cleanInput
+}
+
+// Guido allows whitespace between the parts of a note or rest, so
+// `g /16` is `g/16`.
+private func _stripWhitespace(_ tidyInput: Substring) -> Substring {
+    guard tidyInput.contains(where: \.isWhitespace)
+    else { return tidyInput }
+
+    return Substring(tidyInput.filter { !$0.isWhitespace })
 }

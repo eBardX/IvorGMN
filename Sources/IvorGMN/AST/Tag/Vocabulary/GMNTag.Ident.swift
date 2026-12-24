@@ -18,6 +18,9 @@ extension GMNTag {
 
         /// Creates a new tag identifier with the provided value.
         ///
+        /// Every unsigned integer is valid, so this initializer never returns
+        /// `nil`.
+        ///
         /// - Parameter uintValue:  The identifier value.
         public init?(uintValue: UInt) {
             guard Self.isValid(uintValue)

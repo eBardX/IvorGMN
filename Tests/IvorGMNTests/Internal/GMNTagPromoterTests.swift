@@ -11,6 +11,49 @@ struct GMNTagPromoterTests {
 
 extension GMNTagPromoterTests {
     @Test
+    func isUnreadable_aRefusedValue() {
+        let tag = makeReservedTag(makeTagName("slur"),
+                                  parameters: [makeTagParameter("curve", .string("sideways"))])
+
+        #expect(GMNTagPromoter.isUnreadable(tag))
+    }
+
+    @Test
+    func isUnreadable_falseForARawIdentifier() {
+        // The raw identifier is a defect of its own, reported as such.
+        let tag = makeReservedTag(makeTagName("slur"),
+                                  parameters: [makeTagParameter(.parameter("up"))])
+
+        #expect(!GMNTagPromoter.isUnreadable(tag))
+    }
+
+    @Test
+    func isUnreadable_falseForATagNobodyPromotedYet() {
+        // Untyped only because no builder has seen it.
+        let tag = makeReservedTag(makeTagName("slur"),
+                                  parameters: [makeTagParameter("curve", .string("up"))])
+
+        #expect(!GMNTagPromoter.isUnreadable(tag))
+    }
+
+    @Test
+    func isUnreadable_falseForATagTakingNoParameters() {
+        // The parameters are what is wrong here, not the value of any one.
+        let tag = makeReservedTag(makeTagName("newPage"),
+                                  parameters: [makeTagParameter("dx", .integer(2, .hs))])
+
+        #expect(!GMNTagPromoter.isUnreadable(tag))
+    }
+
+    @Test
+    func isUnreadable_falseForATagWithoutAPayload() {
+        let tag = makeReservedTag(makeTagName("port"),
+                                  parameters: [])
+
+        #expect(!GMNTagPromoter.isUnreadable(tag))
+    }
+
+    @Test
     func promote_acceptsSuchATagWhenNothingWasWritten() {
         guard case .merge = GMNTagPromoter.promote(ident: nil,
                                                    name: makeTagName("merge"),

@@ -37,9 +37,12 @@ extension GMNTokenizer {
         decUInteger
     }
 
+    // Whitespace may come between the parts of a note, rest or tablature, but
+    // is taken only when another part follows it.
     internal nonisolated(unsafe) static let regexNote = Regex {
         pitch
         Optionally {
+            whitespace
             duration
         }
     }
@@ -51,9 +54,11 @@ extension GMNTokenizer {
     internal nonisolated(unsafe) static let regexRest = Regex {
         "_"
         Optionally {
+            whitespace
             vestigialCount
         }
         Optionally {
+            whitespace
             duration
         }
     }
@@ -68,6 +73,7 @@ extension GMNTokenizer {
     internal nonisolated(unsafe) static let regexTablature = Regex {
         tablature
         Optionally {
+            whitespace
             duration
         }
     }
@@ -121,7 +127,9 @@ extension GMNTokenizer {
     private static let accidentalCC = CharacterClass(.anyOf("#&"))
 
     private nonisolated(unsafe) static let accidentals = Regex {
-        Repeat(1...2) {
+        accidentalCC
+        Optionally {
+            whitespace
             accidentalCC
         }
     }
@@ -142,19 +150,9 @@ extension GMNTokenizer {
         }
     }
 
-    private static let delimiterCC = letterCC.inverted
-
-    private nonisolated(unsafe) static let delimiterLookahead = Regex {
-        Lookahead {
-            ChoiceOf {
-                delimiterCC
-                /$/
-            }
-        }
-    }
-
     private nonisolated(unsafe) static let denominator = Regex {
         "/"
+        whitespace
         decUInteger
     }
 
@@ -176,8 +174,10 @@ extension GMNTokenizer {
             // trailing "ms" unconsumed.
             Regex {
                 numerator
+                whitespace
                 "ms"
                 Optionally {
+                    whitespace
                     dots
                 }
             }
@@ -186,6 +186,7 @@ extension GMNTokenizer {
                     Regex {
                         numerator
                         Optionally {
+                            whitespace
                             denominator
                         }
                     }
@@ -194,6 +195,7 @@ extension GMNTokenizer {
                     }
                 }
                 Optionally {
+                    whitespace
                     dots
                 }
             }
@@ -233,6 +235,7 @@ extension GMNTokenizer {
 
     private nonisolated(unsafe) static let numerator = Regex {
         "*"
+        whitespace
         decUInteger
     }
 
@@ -246,24 +249,28 @@ extension GMNTokenizer {
     private nonisolated(unsafe) static let pitch = Regex {
         pitchClass
         Optionally {
+            whitespace
             accidentals
         }
         Optionally {
+            whitespace
             vestigialCount
         }
         Optionally {
+            whitespace
             octave
         }
     }
 
+    // Nothing need separate one note from the next, so the longest name has to
+    // be tried first: `fe` is F then E, but `fad` is fa then D.
     private nonisolated(unsafe) static let pitchClass = Regex {
         ChoiceOf {
-            chromatic
-            diatonicCC
-            solfege
             "empty"
+            chromatic
+            solfege
+            diatonicCC
         }
-        delimiterLookahead
     }
 
     private static let signCC = CharacterClass(.anyOf("-+"))
@@ -329,5 +336,11 @@ extension GMNTokenizer {
         "<"
         decUInteger
         ">"
+    }
+
+    private nonisolated(unsafe) static let whitespace = Regex {
+        ZeroOrMore {
+            CharacterClass.anyOf(" \n\r\t")
+        }
     }
 }

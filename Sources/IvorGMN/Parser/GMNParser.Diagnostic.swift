@@ -19,6 +19,11 @@ extension GMNParser {
         /// note or rest token — dead grammar, which nothing reads. The
         /// associated value is the raw token text that carried the suffix.
         case vestigialCount(String)
+
+        /// A duration of zero, or one with a zero denominator, was discarded
+        /// from a note, rest or tablature, which was then read as if it had no
+        /// duration written. The associated value is the raw token text.
+        case zeroDuration(String)
     }
 }
 
@@ -36,6 +41,9 @@ extension GMNParser.Diagnostic {
 
         case let .vestigialCount(value):
             "Vestigial count suffix was accepted and discarded: ‘\(value)’"
+
+        case let .zeroDuration(value):
+            "Zero duration was discarded: ‘\(value)’"
         }
     }
 }

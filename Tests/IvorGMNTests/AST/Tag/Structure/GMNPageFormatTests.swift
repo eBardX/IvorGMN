@@ -12,14 +12,14 @@ struct GMNPageFormatTests {
 extension GMNPageFormatTests {
     @Test
     func canonicalNameIsPageFormat() {
-        #expect(GMNPageFormat(type: "a4").require().name == makeTagName("pageFormat"))
+        #expect(GMNPageFormat(type: "a4").name == makeTagName("pageFormat"))
     }
 
     @Test
     func equatable() {
-        let a = GMNPageFormat(type: "a4").require()
-        let b = GMNPageFormat(type: "a4").require()
-        let c = GMNPageFormat(type: "letter").require()
+        let a = GMNPageFormat(type: "a4")
+        let b = GMNPageFormat(type: "a4")
+        let c = GMNPageFormat(type: "letter")
 
         #expect(a == b)
         #expect(a != c)
@@ -27,7 +27,7 @@ extension GMNPageFormatTests {
 
     @Test
     func init_defaultsEverythingElseToEmpty() {
-        let pageFormat = GMNPageFormat(type: "a4").require()
+        let pageFormat = GMNPageFormat(type: "a4")
 
         #expect(pageFormat.appearance.isEmpty)
         #expect(pageFormat.body.isEmpty)
@@ -41,36 +41,22 @@ extension GMNPageFormatTests {
         #expect(pageFormat.width == nil)
     }
 
-    @Test
-    func init_fromBindingRequiresANamedOrMeasuredPage() {
-        // The by-size template is what an empty list binds against, and both
-        // of its slots are required, so nothing survives `checkRequired`.
-        #expect(GMNPageFormat(ident: nil,
-                              binding: makeBinding("pageFormat"),
-                              body: []) == nil)
-    }
+    @Test(arguments: [("[\\pageFormat<w=21cm>]", GMNLength(21, unit: .cm), nil),
+                      ("[\\pageFormat<h=29.7cm>]", nil, GMNLength(29.7, unit: .cm)),
+                      ("[\\pageFormat<lm=1cm>]", nil, nil),
+                      ("[\\pageFormat]", nil, nil)] as [(String, GMNLength?, GMNLength?)])
+    func isAcceptedWithoutAFullSize(_ input: String,
+                                    _ width: GMNLength?,
+                                    _ height: GMNLength?) throws {
+        guard case let .pageFormat(pageFormat) = try normalizedTag(input)
+        else {
+            Issue.record("Expected pageFormat tag")
+            return
+        }
 
-    @Test
-    func init_requiresANamedOrMeasuredPage() {
-        // `kARPageFormatParams` flags `type`, `w`, and `h` all required, and
-        // `ARPageFormat::checkTagParameters` removes whichever alternative
-        // was not written. A page that is neither named nor measured is a
-        // `\pageFormat` the validator refuses, and half a measured one is
-        // too.
-        #expect(GMNPageFormat() == nil)
-        #expect(GMNPageFormat(width: GMNLength(21, unit: .cm)) == nil)
-        #expect(GMNPageFormat(height: GMNLength(29.7, unit: .cm)) == nil)
-        #expect(GMNPageFormat(leftMargin: GMNLength(1, unit: .cm)) == nil)
-
-        #expect(GMNPageFormat(type: "a4") != nil)
-        #expect(GMNPageFormat(width: GMNLength(21, unit: .cm),
-                              height: GMNLength(29.7, unit: .cm)) != nil)
-    }
-
-    @Test
-    func isRejectedWithHalfAMeasuredPage() {
-        expectRejected("[\\pageFormat<w=21cm>]",
-                       .missingRequiredParameter(makeTagName("pageFormat"), "h"))
+        #expect(pageFormat.height == height)
+        #expect(pageFormat.type == nil)
+        #expect(pageFormat.width == width)
     }
 
     @Test

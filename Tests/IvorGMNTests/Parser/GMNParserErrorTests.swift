@@ -83,6 +83,11 @@ extension GMNParserErrorTests {
     }
 
     @Test
+    func message_invalidTagIdent() {
+        #expect(GMNParser.Error.invalidTagIdent("bad").message == "Invalid tag identifier: \u{2018}bad\u{2019}")
+    }
+
+    @Test
     func message_missingTagName() {
         #expect(GMNParser.Error.missingTagName.message == "Missing tag name")
     }
@@ -98,6 +103,13 @@ extension GMNParserErrorTests {
     }
 
     @Test
+    func message_nonSymbolVariableReference() {
+        let message = GMNParser.Error.nonSymbolVariableReference("x").message
+
+        #expect(message == "Variable \u{2018}$x\u{2019} holds no symbols and cannot be used in symbol position")
+    }
+
+    @Test
     func message_tokenizationFailed() {
         #expect(GMNParser.Error.tokenizationFailed("boom").message == "Tokenization failed: boom")
     }
@@ -105,5 +117,12 @@ extension GMNParserErrorTests {
     @Test
     func message_trailingGarbage() {
         #expect(GMNParser.Error.trailingGarbage.message == "Input contains trailing garbage")
+    }
+
+    @Test
+    func message_unresolvableVariableReference() {
+        let message = GMNParser.Error.unresolvableVariableReference("x").message
+
+        #expect(message == "Unresolvable variable reference: \u{2018}$x\u{2019}")
     }
 }

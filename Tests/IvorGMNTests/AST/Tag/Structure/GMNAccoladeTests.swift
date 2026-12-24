@@ -11,25 +11,18 @@ struct GMNAccoladeTests {
 
 extension GMNAccoladeTests {
     @Test
-    func aStringIdentifierIsDroppedAsInert() {
-        // FLIPPED. `id` was exempted from the inert-parameter repair as one of
-        // four names guidolib was thought to read under two C++ types.
-        // `ARAccolade` does declare both `getIDString()` and `getIDInt()`
+    func aStringIdentifierIsDroppedAsInert() throws {
+        // `ARAccolade` declares both `getIDString()` and `getIDInt()`
         // (`ARAccolade.h:57–58`), but only the int accessor has a caller
-        // (`GRAccolade.cpp:92`), so the string read is dead code and a string
-        // here is inert like any other.
-        //
-        // Dropping a *required* parameter is the right answer even so: what
-        // guidolib does with `id="brace"` is fall back to `0`, which is
-        // indistinguishable from having written nothing.
-        //
-        // The drop leaves the tag short of a required parameter, which the
-        // normalizer now refuses rather than leaving to the validator to
-        // report. So the repair and the rejection are visible only
-        // together — the score is turned away naming `id`, the parameter
-        // that was written.
-        expectRejected("[\\accolade<id=\"brace\",range=\"1-2\">]",
-                       .missingRequiredParameter(makeTagName("accolade"), "id"))
+        // (`GRAccolade.cpp:92`), so a string here is inert like any other.
+        guard case let .accolade(accolade) = try normalizedTag("[\\accolade<id=\"brace\",range=\"1-2\">]")
+        else {
+            Issue.record("Expected accolade tag")
+            return
+        }
+
+        #expect(accolade.id == nil)
+        #expect(accolade.range == "1-2")
     }
 
     @Test
@@ -59,10 +52,21 @@ extension GMNAccoladeTests {
         #expect(accolade.type == nil)
     }
 
-    @Test
-    func isRejectedWithoutTheRequiredRange() {
-        expectRejected("[\\accolade<1>]",
-                       .missingRequiredParameter(makeTagName("accolade"), "range"))
+    @Test(arguments: [("[\\accolade<1>]", 1, nil),
+                      ("[\\accolade<type=\"none\">]", nil, "none"),
+                      ("[\\accolade]", nil, nil)] as [(String, Int?, String?)])
+    func isAcceptedWithoutIdentifierOrRange(_ input: String,
+                                            _ id: Int?,
+                                            _ type: String?) throws {
+        guard case let .accolade(accolade) = try normalizedTag(input)
+        else {
+            Issue.record("Expected accolade tag")
+            return
+        }
+
+        #expect(accolade.id == id)
+        #expect(accolade.range == nil)
+        #expect(accolade.type == type)
     }
 
     @Test

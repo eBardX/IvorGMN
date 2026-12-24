@@ -35,8 +35,10 @@ extension GMNTagTemplate.Specification {
     // `kARAccidentalParams` (`TagParameterStrings.cpp:32`).
     internal static let arAccidental = "S,style,,o"
 
-    // `kARAccoladeParams` (`TagParameterStrings.cpp:33`).
-    internal static let arAccolade = "I,id,,r;S,range,,r;S,type,standard,o"
+    // `kARAccoladeParams` (`TagParameterStrings.cpp:33`), except that `id` and
+    // `range` are optional here. guidolib declares them required but only
+    // warns when they are missing, and they affect nothing but layout.
+    internal static let arAccolade = "I,id,,o;S,range,,o;S,type,standard,o"
 
     // `kARAlterParams` (`TagParameterStrings.cpp:34`).
     internal static let arAlter = "F,detune,0.0,r;S,text,,o"
@@ -183,7 +185,10 @@ extension GMNTagTemplate.Specification {
     // positional slot. It is still *supported*, because `kCommonParams`
     // declares it identically (`S,color,black,o`) and that is merged in
     // for every tag.
-    internal static let arPageFormatBySize = "U,w,,r;U,h,,r;" + Self.arPageFormatMargins
+    //
+    // `w` and `h` are optional here, though guidolib declares them required:
+    // it only warns when they are missing, and they affect nothing but layout.
+    internal static let arPageFormatBySize = "U,w,,o;U,h,,o;" + Self.arPageFormatMargins
 
     internal static let arPageFormatByType = "S,type,,r;" + Self.arPageFormatMargins
 

@@ -26,7 +26,7 @@ strict-concurrency-ready, value-type API.
 IvorGMN's syntactic core turns GMN text into a typed, round-trippable abstract
 syntax tree (`GMNScore` → `GMNVoice` → `GMNSymbol`) and back to text, without
 interpreting the music. Tags are typed too: `GMNTag` is an enum over 59 payload
-structs — `GMNClef` knows it has a type and a line, `GMNTempo` knows it has a
+structs — `GMNClef` knows it has a type, `GMNTempo` knows it has a
 text and a metronome spec — with two untyped lanes that carry, losslessly,
 everything else: `GMNReservedTag` for a name GMN reserves that the catalog
 models no payload for, and `GMNCustomTag` for a name GMN does not reserve at

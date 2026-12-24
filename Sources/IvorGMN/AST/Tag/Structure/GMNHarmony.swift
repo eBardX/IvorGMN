@@ -11,8 +11,9 @@ private import XestiTools
 ///
 /// `\harmony` may be written with or without a body.
 ///
-/// `\harmony` has no `position` parameter — `\harmony<position="below">` is
-/// rejected — so this payload carries no ``GMNTag/Placement``.
+/// `\harmony` has no `position` parameter, so this payload carries no
+/// ``GMNTag/Placement``. One written anyway is unsupported, and the normalizer
+/// drops it.
 ///
 /// `dy` is one of this tag’s own positional slots, with a default of `-1`,
 /// which changes where it is emitted but not how it is written; it is carried

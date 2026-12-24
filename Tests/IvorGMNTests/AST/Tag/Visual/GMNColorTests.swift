@@ -57,6 +57,13 @@ extension GMNColorTests {
     }
 
     @Test
+    func init_fromBindingRequiresColor() {
+        #expect(GMNColor(ident: nil,
+                         binding: makeBinding("color"),
+                         body: []) == nil)
+    }
+
+    @Test
     func theColourIsNotAlsoInTheAppearance() throws {
         // `color` is one parameter, and this payload keeps it in `color`.
         // Holding it in both places would make the same value answer to two

@@ -80,6 +80,22 @@ extension GMNKeyTests {
     }
 
     @Test
+    func roundTripsFree() throws {
+        let input = "[\\key<\"D\",free=\"c#\"> c]"
+
+        guard case let .key(key) = try normalizedTag(input)
+        else {
+            Issue.record("Expected key tag")
+            return
+        }
+
+        #expect(key.free == "c#")
+
+        try assertCanonicalizes(input,
+                                to: input)
+    }
+
+    @Test
     func theTwoSpellingsAreNotInterchangeable() {
         // A number is never re-spelled as a string on the way in, so a
         // `\key<2>` and a `\key<"2">` remain distinguishable and each formats

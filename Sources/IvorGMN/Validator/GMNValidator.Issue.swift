@@ -76,7 +76,7 @@ extension GMNValidator {
         ///
         /// Everything bound before this parameter is kept; this one and
         /// everything after it is discarded. In
-        /// `\meter<"4/4",1,2,3,4,5,6,7,8>` that is eight of the nine
+        /// `\meter<"4/4",1,2,3,4,5,6,7,8>` that is four of the nine
         /// parameters written. The associated values are the tag’s canonical
         /// name and the written position binding stopped at.
         case unboundPositionalParameter(GMNTag.Name, index: Int)

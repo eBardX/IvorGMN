@@ -51,6 +51,13 @@ extension GMNIntensityTests {
     }
 
     @Test
+    func init_fromBindingRequiresType() {
+        #expect(GMNIntensity(ident: nil,
+                             binding: makeBinding("intensity"),
+                             body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredType() {
         expectRejected("[\\intensity c]",
                        .missingRequiredParameter(makeTagName("intensity"), "type"))

@@ -66,4 +66,11 @@ extension GMNSpecialTests {
         #expect(special.character == "a")
         #expect(special.ident == nil)
     }
+
+    @Test
+    func init_fromBindingRequiresCharacter() {
+        #expect(GMNSpecial(ident: nil,
+                           binding: makeBinding("special"),
+                           body: []) == nil)
+    }
 }

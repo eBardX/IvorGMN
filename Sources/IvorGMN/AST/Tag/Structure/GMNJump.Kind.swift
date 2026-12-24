@@ -49,9 +49,9 @@ extension GMNJump.Kind {
 
     // MARK: Internal Type Methods
 
-    // The kind written as `tagName`, or `nil` if that is not a jump name.
-    internal static func kind(forTagName tagName: String) -> Self? {
-        allKinds.first { $0.tagName == tagName }
+    // The kind written as `name`, or `nil` if that is not a jump name.
+    internal static func kind(forTagName name: String) -> Self? {
+        allKinds.first { $0.tagName == name }
     }
 
     // MARK: Internal Instance Properties

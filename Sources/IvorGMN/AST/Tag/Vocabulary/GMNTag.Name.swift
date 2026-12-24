@@ -8,7 +8,7 @@ extension GMNTag {
 
     /// The name of a Guido Music Notation tag.
     ///
-    /// A valid name is either the literal `"|"` (the bar-line shorthand, kept
+    /// A valid name is either the literal `"|"` (the barline shorthand, kept
     /// distinct from an ordinary tag name for round-trip fidelity) or an
     /// identifier: non-empty, starting with an ASCII letter or underscore,
     /// and containing only ASCII letters, digits, or underscores thereafter.

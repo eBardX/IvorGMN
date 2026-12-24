@@ -20,6 +20,15 @@ struct GMNReservedTagTests {
 
 extension GMNReservedTagTests {
     @Test
+    func appearance_readsTheCommonParameters() {
+        let tag = makeReservedTag(makeTagName("tempo"),
+                                  parameters: [makeTagParameter(.string("Allegro")),
+                                               makeTagParameter("color", .string("red"))])
+
+        #expect(tag.appearance == GMNTag.Appearance(color: "red"))
+    }
+
+    @Test
     func `init`() {
         let tag = makeReservedTag(makeTagName("slur"))
 
@@ -141,5 +150,13 @@ extension GMNReservedTagTests {
                 continue
             }
         }
+    }
+
+    @Test
+    func parameterValues_readsTheTagsOwnParameters() {
+        let tag = makeReservedTag(makeTagName("tempo"),
+                                  parameters: [makeTagParameter(.string("Allegro"))])
+
+        #expect(tag.parameterValues["tempo"] == .string("Allegro"))
     }
 }

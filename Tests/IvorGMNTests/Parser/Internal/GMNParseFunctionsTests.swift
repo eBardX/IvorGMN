@@ -11,6 +11,11 @@ struct GMNParseFunctionsTests {
 
 extension GMNParseFunctionsTests {
     @Test
+    func convertString_danglingEscape() {
+        #expect(convertString("'a\\") == nil)
+    }
+
+    @Test
     func convertString_escapes() {
         #expect(convertString("'\\n'")?.value == "\n")
         #expect(convertString("'\\\\'")?.value == "\\")
@@ -64,6 +69,13 @@ extension GMNParseFunctionsTests {
     }
 
     @Test
+    func parseDuration_invalidMilliseconds() {
+        #expect(parseDuration("*ms") == nil)
+        #expect(parseDuration("*abcms") == nil)
+        #expect(parseDuration("*500ms....") == nil)
+    }
+
+    @Test
     func parseDuration_success() {
         #expect(parseDuration("...") == (nil, nil, 3))
         #expect(parseDuration("..") == (nil, nil, 2))
@@ -82,6 +94,14 @@ extension GMNParseFunctionsTests {
     @Test
     func parseNote_failure() {
         #expect(parseNote("") == nil)
+    }
+
+    @Test
+    func parseNote_failure_durationOutOfRange() {
+        #expect(parseNote("c*18446744073709551615") == ((.c, nil, nil), (UInt.max, 1, nil)))
+        #expect(parseNote("c*18446744073709551616") == nil)
+        #expect(parseNote("c/18446744073709551616") == nil)
+        #expect(parseNote("c*18446744073709551616ms") == nil)
     }
 
     @Test
@@ -168,6 +188,12 @@ extension GMNParseFunctionsTests {
     }
 
     @Test
+    func parseRest_failure_durationOutOfRange() {
+        #expect(parseRest("_*18446744073709551616") == nil)
+        #expect(parseRest("_/18446744073709551616") == nil)
+    }
+
+    @Test
     func parseRest_invalidInput() {
         #expect(parseRest("x") == nil)
         #expect(parseRest("__") == nil)
@@ -188,8 +214,19 @@ extension GMNParseFunctionsTests {
     }
 
     @Test
+    func parseTablature_danglingFretEscape() {
+        #expect(parseTablature("s1:a\\") == nil)
+    }
+
+    @Test
     func parseTablature_failure() {
         #expect(parseTablature("") == nil)
+    }
+
+    @Test
+    func parseTablature_failure_durationOutOfRange() {
+        #expect(parseTablature("s1:3:*18446744073709551616") == nil)
+        #expect(parseTablature("s1:3:/18446744073709551616") == nil)
     }
 
     @Test
@@ -200,6 +237,16 @@ extension GMNParseFunctionsTests {
         // surfaced as the unrecognized escape.
         #expect(parseTablature("s1:a\\ b:") == (1, ("a b", nil), nil))
         #expect(parseTablature("s1:a\\:b:") == (1, ("a\\:b", "\\:"), nil))
+    }
+
+    @Test
+    func parseTablature_fretWithDurationCharacters() {
+        #expect(parseTablature("s1:1/2:") == (1, ("1/2", nil), nil))
+        #expect(parseTablature("s1:a.b:") == (1, ("a.b", nil), nil))
+        #expect(parseTablature("s1:*:") == (1, ("*", nil), nil))
+        #expect(parseTablature("s1:1/2:*3/4.") == (1, ("1/2", nil), (3, 4, 1)))
+        #expect(parseTablature("s1:1/2: / 4") == (1, ("1/2", nil), (1, 4, nil)))
+        #expect(parseTablature("s1:a\\:/2:/4") == (1, ("a\\:/2", "\\:"), (1, 4, nil)))
     }
 
     @Test
@@ -227,5 +274,10 @@ extension GMNParseFunctionsTests {
     @Test
     func splitTagNameIdent_barShorthand() {
         #expect(IvorGMN.splitTagNameIdent("|") == (makeTagName("|"), nil))
+    }
+
+    @Test
+    func splitTagNameIdent_identOutOfRange() {
+        #expect(IvorGMN.splitTagNameIdent("\\slur:18446744073709551616") == nil)
     }
 }

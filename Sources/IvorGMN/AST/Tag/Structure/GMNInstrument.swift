@@ -87,8 +87,8 @@ public struct GMNInstrument {
     /// Required by the template, so an `\instrument` without it never promotes
     /// to this payload and stays reserved.
     ///
-    /// Spelled `instrumentName` rather than `name` because `GMNTagPayload`
-    /// already claims `name` for the tag’s own canonical name.
+    /// Spelled `instrumentName` rather than `name` because `name` always
+    /// means the tag’s own canonical name; see ``GMNTag/name``.
     public let instrumentName: String
 
     // **Non-omissible, provisionally.** Read with `usedefault=true`

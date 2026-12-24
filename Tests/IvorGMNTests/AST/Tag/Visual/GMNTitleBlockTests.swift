@@ -61,6 +61,14 @@ extension GMNTitleBlockTests {
     }
 
     @Test
+    func init_fromBindingRequiresText() {
+        #expect(GMNTitleBlock(ident: nil,
+                              binding: makeBinding("title"),
+                              kind: .title,
+                              body: []) == nil)
+    }
+
+    @Test
     func promotesTheWholeTitleTemplate() throws {
         guard case let .titleBlock(title) =
               try normalizedTag("[\\title<\"Sonata\",\"c1\",2hs,\"Arial\",20pt,\"lt\">]")

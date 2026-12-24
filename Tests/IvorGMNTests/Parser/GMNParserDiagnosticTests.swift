@@ -32,6 +32,11 @@ extension GMNParserDiagnosticTests {
     }
 
     @Test
+    func message_zeroDuration() {
+        #expect(GMNParser.Diagnostic.zeroDuration("c*0/4").message.contains("c*0/4"))
+    }
+
+    @Test
     func parse_emptyWhenNoneApply() throws {
         let (_, diagnostics) = try GMNParser().parse(Data("[ c d e ]".utf8))
 
@@ -71,5 +76,26 @@ extension GMNParserDiagnosticTests {
         let (_, diagnostics) = try GMNParser().parse(Data("[ _<4> ]".utf8))
 
         #expect(diagnostics == [.vestigialCount("_<4>")])
+    }
+
+    @Test(arguments: ["c*0/4", "c*0", "c*1/0", "c/0", "c*0ms", "c*0/4.", "_*0/4", "s1:3:*0/4"])
+    func parse_zeroDuration(_ token: String) throws {
+        let (score, diagnostics) = try GMNParser().parse(Data("[ \(token) ]".utf8))
+        let duration: GMNDuration? = switch score.voices[0].symbols.first {
+        case let .note(note):
+            note.duration
+
+        case let .rest(rest):
+            rest.duration
+
+        case let .tablature(tablature):
+            tablature.duration
+
+        default:
+            try #require(nil)
+        }
+
+        #expect(duration == nil)
+        #expect(diagnostics == [.zeroDuration(token)])
     }
 }

@@ -16,23 +16,21 @@ extension GMNTag {
 
     /// The direction a bowing curve bends (`\slur`, `\tie`).
     ///
-    /// Always used as `Curve?`, where `nil` means either no `curve` was
-    /// written at all (the renderer decides) or a value outside the closed
-    /// `up`/`down` vocabulary was written. Both are reported the same way a
-    /// closed-vocabulary `position` is — see
-    /// ``GMNValidator/Issue/unreadableParameterValue(_:)`` and
-    /// `GMNTagBinder.Binding.hasUnreadableCurve(named:)`.
+    /// Always used as `Curve?`, where `nil` means no `curve` was written and
+    /// the renderer decides. A value outside the closed `up`/`down`
+    /// vocabulary keeps the tag reserved instead, and is reported as
+    /// ``GMNValidator/Issue/unreadableParameterValue(_:)``.
     ///
     /// ## The parse is closed, and case-insensitive
     ///
-    /// Unlike guidolib's own total parse (above), this type does not treat
+    /// Guido itself reads anything but `down` as `up`. This type does not treat
     /// every unrecognized spelling as `up` — `\slur<curve="banana">` and
     /// `\slur<curve="up">` are not read as the same score, so `"banana"`
     /// stays reserved rather than silently promoting to `up`.
     ///
-    /// Case is the one place this reads more leniently than guidolib's own
+    /// Case is the one place this reads more leniently than Guido’s own
     /// exact-string comparison: `\slur<curve="Up">`, `\slur<curve="UP">`,
-    /// and `\slur<curve="up">` are all read as `up`. Requiring guidolib's
+    /// and `\slur<curve="up">` are all read as `up`. Requiring Guido’s
     /// own byte-for-byte casing would make this parser stricter than the
     /// vocabulary itself — `up`/`down` are the words being spelled, not a
     /// fixed-case token — while a value outside those two words entirely is

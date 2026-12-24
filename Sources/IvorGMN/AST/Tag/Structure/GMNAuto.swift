@@ -22,14 +22,14 @@ private import XestiTools
 ///
 /// ## Two spellings of one setting
 ///
-/// Eight settings have both a legacy name and an `auto`-prefixed one, and the
+/// Nine settings have both a legacy name and an `auto`-prefixed one, and the
 /// `auto`-prefixed name wins when both are written. This payload keeps
 /// **both fields** rather than collapsing them, so a score round-trips with
-/// the name it was written with. The eight pairs are `endBar`/`autoEndBar`,
+/// the name it was written with. The nine pairs are `endBar`/`autoEndBar`,
 /// `pageBreak`/`autoPageBreak`, `systemBreak`/`autoSystemBreak`,
 /// `clefKeyMeterOrder`/`autoClefKeyMeterOrder`, `instrAutoPos`/`autoInstrPos`,
-/// `lyricsAutoPos`/`autoLyricsPos`, `intensAutoPos`/`autoIntensPos`, and
-/// `stretchLastLine`/`autoStretchLastLine` together with
+/// `lyricsAutoPos`/`autoLyricsPos`, `intensAutoPos`/`autoIntensPos`,
+/// `stretchLastLine`/`autoStretchLastLine`, and
 /// `stretchFirstLine`/`autoStretchFirstLine`.
 ///
 /// The on/off settings are typed `String` rather than `Bool` because several
@@ -42,9 +42,92 @@ public struct GMNAuto {
     /// Creates a new automatic-layout setting with the provided identifier,
     /// values, appearance, and body.
     ///
-    /// Every parameter defaults to `nil`, meaning it was not written. See the
-    /// type’s own discussion for why absence is preserved rather than filled
-    /// in with the declared default.
+    /// A setting that is `nil` was not written. That is not the same as
+    /// writing the declared default, so absence is preserved rather than
+    /// filled in.
+    ///
+    /// - Parameter ident:                       The numeric identifier written
+    ///                                          after this tag’s name. Defaults
+    ///                                          to `nil`.
+    /// - Parameter endBar:                      Whether a final barline is
+    ///                                          added automatically (legacy
+    ///                                          spelling). Defaults to `nil`.
+    /// - Parameter pageBreak:                   Whether pages are broken
+    ///                                          automatically (legacy
+    ///                                          spelling). Defaults to `nil`.
+    /// - Parameter systemBreak:                 Whether systems are broken
+    ///                                          automatically (legacy
+    ///                                          spelling). Defaults to `nil`.
+    /// - Parameter clefKeyMeterOrder:           Whether clef, key, and meter
+    ///                                          are ordered automatically
+    ///                                          (legacy spelling). Defaults to
+    ///                                          `nil`.
+    /// - Parameter stretchLastLine:             Whether the last line is
+    ///                                          stretched to the page width
+    ///                                          (legacy spelling). Defaults to
+    ///                                          `nil`.
+    /// - Parameter stretchFirstLine:            Whether the first line is
+    ///                                          stretched to the page width
+    ///                                          (legacy spelling). Defaults to
+    ///                                          `nil`.
+    /// - Parameter lyricsAutoPos:               Whether lyrics are positioned
+    ///                                          automatically (legacy
+    ///                                          spelling). Defaults to `nil`.
+    /// - Parameter instrAutoPos:                Whether instrument names are
+    ///                                          positioned automatically
+    ///                                          (legacy spelling). Defaults to
+    ///                                          `nil`.
+    /// - Parameter intensAutoPos:               Whether intensity marks are
+    ///                                          positioned automatically
+    ///                                          (legacy spelling). Defaults to
+    ///                                          `nil`.
+    /// - Parameter autoEndBar:                  Whether a final barline is
+    ///                                          added automatically. Defaults
+    ///                                          to `nil`.
+    /// - Parameter autoPageBreak:               Whether pages are broken
+    ///                                          automatically. Defaults to
+    ///                                          `nil`.
+    /// - Parameter autoSystemBreak:             Whether systems are broken
+    ///                                          automatically. Defaults to
+    ///                                          `nil`.
+    /// - Parameter autoClefKeyMeterOrder:       Whether clef, key, and meter
+    ///                                          are ordered automatically.
+    ///                                          Defaults to `nil`.
+    /// - Parameter autoStretchLastLine:         Whether the last line is
+    ///                                          stretched to the page width.
+    ///                                          Defaults to `nil`.
+    /// - Parameter autoStretchFirstLine:        Whether the first line is
+    ///                                          stretched to the page width.
+    ///                                          Defaults to `nil`.
+    /// - Parameter autoInstrPos:                Whether instrument names are
+    ///                                          positioned automatically.
+    ///                                          Defaults to `nil`.
+    /// - Parameter autoLyricsPos:               Whether lyrics are positioned
+    ///                                          automatically. Defaults to
+    ///                                          `nil`.
+    /// - Parameter autoIntensPos:               Whether intensity marks are
+    ///                                          positioned automatically.
+    ///                                          Defaults to `nil`.
+    /// - Parameter fingeringPos:                Which side of the staff
+    ///                                          fingerings sit on. Defaults to
+    ///                                          `nil`.
+    /// - Parameter fingeringSize:               The scaling factor applied to
+    ///                                          fingering text. Defaults to
+    ///                                          `nil`.
+    /// - Parameter harmonyPos:                  Which side of the staff harmony
+    ///                                          text sits on. Defaults to
+    ///                                          `nil`.
+    /// - Parameter autoHideTiedAccidentals:     Whether accidentals on tied
+    ///                                          notes are hidden. Defaults to
+    ///                                          `nil`.
+    /// - Parameter resolveMultiVoiceCollisions: Whether colliding notes in
+    ///                                          different voices are moved
+    ///                                          apart. Defaults to `nil`.
+    /// - Parameter appearance:                  The common appearance
+    ///                                          parameters written for this
+    ///                                          tag. Defaults to none.
+    /// - Parameter body:                        The symbols scoped to this tag.
+    ///                                          Defaults to none.
     public init(ident: GMNTag.Ident? = nil,
                 endBar: String? = nil,
                 pageBreak: String? = nil,

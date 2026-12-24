@@ -53,14 +53,14 @@ public struct GMNCluster {
     // a check that the getter is its only reader. The
     // formatter takes the safe branch and never drops it.
 
-    /// The horizontal offset of the cluster’s note heads (`hdx`), or `nil` if
+    /// The horizontal offset of the cluster’s noteheads (`hdx`), or `nil` if
     /// none was written.
     public let hdx: GMNLength?
 
     // **Non-omissible, provisionally** — same verdict and same reasoning as
     // `hdx` (`ARCluster.cpp:57–58`).
 
-    /// The vertical offset of the cluster’s note heads (`hdy`), or `nil` if
+    /// The vertical offset of the cluster’s noteheads (`hdy`), or `nil` if
     /// none was written.
     public let hdy: GMNLength?
 

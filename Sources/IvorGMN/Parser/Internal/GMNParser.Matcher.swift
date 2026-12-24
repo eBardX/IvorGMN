@@ -66,31 +66,34 @@ extension GMNParser.Matcher {
     // than consulting or mutating any per-voice inheritance state. Replaying
     // that inheritance (`lastDuration` / `lastOctave`, per guidolib
     // `GuidoParser.cpp:155–260`) is the resolver's job, not the parser's.
-    private func _makeDuration(_ result: ParseDurationResult?) -> GMNDuration? {
+    //
+    // A zero numerator, denominator or time has no `GMNDuration`, so it's
+    // reported, and read as an omission.
+    private mutating func _makeDuration(_ result: ParseDurationResult?,
+                                        _ tokenValue: Substring) -> GMNDuration? {
         guard let result
         else { return nil }
 
         let dots = result.dots.flatMap { GMNDuration.DotCount(uintValue: $0) }
 
-        if let denom = result.denominator,
-           let numer = result.numerator,
-           let duration = GMNDuration(numerator: numer,
-                                      denominator: denom,
-                                      dots: dots) {
-            return duration
+        let duration: GMNDuration? = if let numer = result.numerator {
+            if let denom = result.denominator {
+                GMNDuration(numerator: numer,
+                            denominator: denom,
+                            dots: dots)
+            } else {
+                GMNDuration(milliseconds: numer,
+                            dots: dots)
+            }
+        } else {
+            dots.map { GMNDuration(dots: $0) }    // dots > 0
         }
 
-        if let numer = result.numerator,
-           let duration = GMNDuration(milliseconds: numer,
-                                      dots: dots) {
-            return duration
+        if duration == nil {
+            diagnostics.append(.zeroDuration(String(tokenValue)))
         }
 
-        if let dots {    // dots > 0
-            return GMNDuration(dots: dots)
-        }
-
-        return nil
+        return duration
     }
 
     private func _makePitch(_ result: ParsePitchResult) -> GMNPitch {
@@ -156,7 +159,7 @@ extension GMNParser.Matcher {
         }
 
         let note = GMNNote(pitch: _makePitch(result.pitch),
-                           duration: _makeDuration(result.duration))
+                           duration: _makeDuration(result.duration, token.value))
 
         return .note(note)
     }
@@ -182,7 +185,7 @@ extension GMNParser.Matcher {
             diagnostics.append(.vestigialCount(String(token.value)))
         }
 
-        let rest = GMNRest(duration: _makeDuration(result.duration))
+        let rest = GMNRest(duration: _makeDuration(result.duration, token.value))
 
         return .rest(rest)
     }
@@ -247,7 +250,7 @@ extension GMNParser.Matcher {
 
         let tablature = GMNTablature(tabString: result.tabString,
                                      fret: result.fret.value,
-                                     duration: _makeDuration(result.duration)).require()
+                                     duration: _makeDuration(result.duration, token.value)).require()
 
         return .tablature(tablature)
     }
@@ -259,7 +262,8 @@ extension GMNParser.Matcher {
         guard let token = tokenMatcher.readIfMatches(.tagName)
         else { return nil }
 
-        let (name, ident) = splitTagNameIdent(token.value)
+        guard let (name, ident) = splitTagNameIdent(token.value)
+        else { throw GMNParser.Error.invalidTagIdent(token.value) }
 
         let parameters: [GMNTag.Parameter]
 

@@ -88,4 +88,20 @@ extension GMNBarLineTests {
         #expect(bar.numDy == GMNLength(2, unit: .hs))
         #expect(!bar.isBare)
     }
+
+    @Test
+    func roundTripsHidden() throws {
+        let input = "[\\bar<hidden=\"true\">]"
+
+        guard case let .barLine(bar) = try normalizedTag(input)
+        else {
+            Issue.record("Expected barLine tag")
+            return
+        }
+
+        #expect(bar.hidden == "true")
+
+        try assertCanonicalizes(input,
+                                to: input)
+    }
 }

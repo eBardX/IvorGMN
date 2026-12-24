@@ -51,7 +51,7 @@ extension GMNNormalizer.Editor {
     // alias is a last resort, reached only when a tag failed to promote for
     // some *other* reason; this rename is itself what lets the tag promote,
     // since `GMNVolta` binds `mark` and knows nothing about `m`. So it runs
-    // on the untyped lanes the way `_dropInertParameters` does — repair
+    // on the untyped lanes the way `_dropUnreadParameters` does — repair
     // first, then re-promote — rather than the way `_canonicalize` does.
     //
     // Reaching this table from source at all also required fixing the
@@ -302,11 +302,11 @@ extension GMNNormalizer.Editor {
     //
     // `ARFactory` builds an `ARDummyRangeEnd` for every closing half and the
     // registry gives it no supported parameters at all, so nothing written
-    // here can reach anything. That is the `_dropInertParameters` argument
+    // here can reach anything. That is the `_dropUnreadParameters` argument
     // without the binding step: there is no slot to measure a value against,
     // because the tag has no slots.
     //
-    // **Raw identifiers go too, though `_dropInertParameters` keeps them.**
+    // **Raw identifiers go too, though `_dropUnreadParameters` keeps them.**
     // guidolib never receives one either way — the grammar reduces it to a
     // null parameter and `GuidoParser::tagParameter` drops it before
     // `ARFactory` is called (`GuidoParser.cpp:291`) — so keeping it is a
@@ -323,7 +323,7 @@ extension GMNNormalizer.Editor {
     // dropping it here would still silence a hand-built
     // `\beamEnd<dx=$missing>`.
     //
-    // Runs before `_renameParameters` and `_dropInertParameters`, both of
+    // Runs before `_renameParameters` and `_dropUnreadParameters`, both of
     // which are then no-ops on an emptied list. It reads the *canonical*
     // name, so `\decrescEnd<dx=2>` is recognized as the span end it is.
     private mutating func _dropSpanEndParameters(_ parameters: [GMNTag.Parameter],

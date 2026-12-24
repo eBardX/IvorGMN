@@ -248,16 +248,11 @@ extension GMNNormalizerTests {
     func mechanism5_aNameReadTwiceElsewhereIsStillInertHere() throws {
         // The same correction from the other side. `id` is read under two
         // types by `ARStaff` and by nothing else, so an `\accol` whose `id` is
-        // a string loses it — and, `id` being required there, the tag is left
-        // short of a required parameter, which is what guidolib makes of it
-        // too (`GRAccolade.cpp:90–95` defaults the id to `0`).
-        //
-        // The missing required parameter the drop leaves behind is one of
-        // the defects the validator reports, so the repair and its
-        // consequence are visible only together.
+        // a string loses it, which leaves the tag valid because `id` is
+        // optional there.
         let (_, _, issues) = try runPipeline("[\\accolade<id=\"brace\",range=\"1-2\"> c]")
 
-        #expect(issues == [.missingRequiredParameter(makeTagName("accolade"), "id")])
+        #expect(issues.isEmpty)
     }
 
     @Test

@@ -85,4 +85,9 @@ extension GMNTagNameTests {
     func isValid_stringWithNonASCIICharacterIsInvalid() {
         #expect(!GMNTag.Name.isValid("bàr"))
     }
+
+    @Test
+    func isValid_stringWithPunctuationIsInvalid() {
+        #expect(!GMNTag.Name.isValid("tempo-2"))
+    }
 }

@@ -54,7 +54,7 @@ extension GMNParser {
 
         let tokenizer = GMNTokenizer(tracing: .silent)
 
-        var matcher = try Matcher(tokens: tokenizer.tokenize(input))
+        var matcher = try Matcher(tokens: tokenizer.tokenize(normalizeLineEndings(input)))
         let (score, diagnostics) = try matcher.matchScore()
         var variables: [GMNVariable] = []
 

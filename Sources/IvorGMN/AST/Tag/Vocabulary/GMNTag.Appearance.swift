@@ -25,12 +25,11 @@ extension GMNTag {
     /// `dx`, `dy`, and `size` are written named and sort after the tag’s own
     /// parameters. There are two exceptions:
     ///
-    /// - For `\newPage`, `\systemFormat`, `\pedalOn`, the `\heads…` family,
-    ///   and every `…End`, these four *are* the positional parameters.
+    /// - For `\systemFormat`, `\repeatBegin`, `\pedalOn`, `\pedalOff`, and
+    ///   the `\heads…` family, these four *are* the positional parameters.
     /// - A tag may declare one of the four among its own. `\beam`’s first
     ///   positional parameter is `dy`, so `\beam<2hs>` binds it; `\color`
-    ///   takes nothing but `color`; `\pageFormat` ends with it; `\text` and
-    ///   its relatives take `dy`.
+    ///   takes nothing but `color`; `\text` and its relatives take `dy`.
     ///
     /// ## All four are non-omissible
     ///
@@ -71,7 +70,8 @@ extension GMNTag {
         /// The color written for this tag (`color`), or `nil` if none was
         /// written.
         ///
-        /// The grammar is open: a color name, or an `r,g,b,a` tuple.
+        /// The grammar is open, admitting an HTML color name or an
+        /// `0xrrggbb` / `0xrrggbbaa` string.
         public let color: String?
 
         // **Non-omissible.** Read with `usedefault=true`, so absence and an

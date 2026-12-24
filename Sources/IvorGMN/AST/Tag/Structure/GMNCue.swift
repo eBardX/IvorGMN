@@ -57,8 +57,8 @@ public struct GMNCue {
 
     /// The cue’s description (`name`), or `nil` if none was written.
     ///
-    /// Spelled `cueName` rather than `name` because `GMNTagPayload` already
-    /// claims `name` for the tag’s own canonical name.
+    /// Spelled `cueName` rather than `name` because `name` always means
+    /// the tag’s own canonical name; see ``GMNTag/name``.
     public let cueName: String?
 
     /// The numeric identifier written after this tag’s name, if any.

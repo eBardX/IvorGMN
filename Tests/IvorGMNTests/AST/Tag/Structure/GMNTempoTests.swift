@@ -38,6 +38,13 @@ extension GMNTempoTests {
     }
 
     @Test
+    func init_fromBindingRequiresText() {
+        #expect(GMNTempo(ident: nil,
+                         binding: makeBinding("tempo"),
+                         body: []) == nil)
+    }
+
+    @Test
     func isRejectedWhenTheBpmCannotBeRead() {
         // FLIPPED. A `bpm` that will not parse is still a well-typed string, so
         // the normalizer cannot drop it and declining to promote was all that

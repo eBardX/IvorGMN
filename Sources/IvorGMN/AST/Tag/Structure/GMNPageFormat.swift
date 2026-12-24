@@ -23,9 +23,9 @@ private import XestiTools
 /// other is not accepted: `\pageFormat<"A4">` takes no `w`, and
 /// `\pageFormat<21cm,29.7cm>` takes no `type`.
 ///
-/// Both readings are modeled here as optional fields, and a payload built
-/// from a written tag always carries one alternative or the other. The
-/// consequence worth knowing is positional: in `\pageFormat<"A4",1cm>` the
+/// Both readings are modeled here as optional fields, and a page may leave out
+/// its width, its height, or both. The consequence worth knowing is
+/// positional: in `\pageFormat<"A4",1cm>` the
 /// `1cm` is the **left margin**, not the width.
 ///
 /// `color` has no positional slot under either alternative, so it is carried
@@ -38,10 +38,8 @@ public struct GMNPageFormat {
     /// Creates a new page format with the provided identifier, page type,
     /// dimensions, margins, appearance, and body.
     ///
-    /// Returns `nil` unless the page is either named or measured — `type`, or
-    /// both `width` and `height`. A page that is neither is a tag
-    /// ``GMNValidator/validate(_:)`` refuses. Supplying both alternatives is
-    /// admissible: `type` wins and the dimensions are ignored.
+    /// Supplying both a type and dimensions is admissible: `type` wins and the
+    /// dimensions are ignored.
     ///
     /// - Parameter ident:        The numeric identifier written after this
     ///                           tag’s name. Defaults to `nil`.
@@ -63,16 +61,16 @@ public struct GMNPageFormat {
     ///                           this tag. Defaults to none.
     /// - Parameter body:         The symbols scoped to this tag. Defaults to
     ///                           none.
-    public init?(ident: GMNTag.Ident? = nil,
-                 type: String? = nil,
-                 width: GMNLength? = nil,
-                 height: GMNLength? = nil,
-                 leftMargin: GMNLength? = nil,
-                 topMargin: GMNLength? = nil,
-                 rightMargin: GMNLength? = nil,
-                 bottomMargin: GMNLength? = nil,
-                 appearance: GMNTag.Appearance = GMNTag.Appearance(),
-                 body: [GMNSymbol] = []) {
+    public init(ident: GMNTag.Ident? = nil,
+                type: String? = nil,
+                width: GMNLength? = nil,
+                height: GMNLength? = nil,
+                leftMargin: GMNLength? = nil,
+                topMargin: GMNLength? = nil,
+                rightMargin: GMNLength? = nil,
+                bottomMargin: GMNLength? = nil,
+                appearance: GMNTag.Appearance = GMNTag.Appearance(),
+                body: [GMNSymbol] = []) {
         self.appearance = appearance
         self.body = body
         self.bottomMargin = bottomMargin
@@ -83,9 +81,6 @@ public struct GMNPageFormat {
         self.topMargin = topMargin
         self.type = type
         self.width = width
-
-        guard type != nil || (height != nil && width != nil)
-        else { return nil }
     }
 
     // MARK: Public Instance Properties
@@ -172,13 +167,9 @@ public struct GMNPageFormat {
 
     // MARK: Internal Initializers
 
-    internal init?(ident: GMNTag.Ident?,
-                   binding: GMNTagBinder.Binding,
-                   body: [GMNSymbol]) {
-        // The named-or-measured rule now lives on the public initializer, and
-        // failure propagates through this delegation. The binding's own
-        // `checkRequired` guarantees it anyway, since exactly one alternative
-        // is required under each of the two templates.
+    internal init(ident: GMNTag.Ident?,
+                  binding: GMNTagBinder.Binding,
+                  body: [GMNSymbol]) {
         self.init(ident: ident,
                   type: binding.string(named: "type"),
                   width: binding.length(named: "w"),

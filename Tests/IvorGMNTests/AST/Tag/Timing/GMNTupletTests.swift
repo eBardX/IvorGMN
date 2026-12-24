@@ -138,4 +138,23 @@ extension GMNTupletTests {
         #expect(tuplet.ident == makeTagIdent(1))
         #expect(tuplet.span == .begin)
     }
+
+    @Test
+    func roundTripsTheStyleParameters() throws {
+        let input = "[\\tuplet<\"-3-\",lineThickness=2.5,bold=\"true\",textSize=1.5,dispNote=\"/8\">(c d e)]"
+
+        guard case let .tuplet(tuplet) = try normalizedTag(input)
+        else {
+            Issue.record("Expected tuplet tag")
+            return
+        }
+
+        #expect(tuplet.bold == "true")
+        #expect(tuplet.dispNote == "/8")
+        #expect(tuplet.lineThickness == 2.5)
+        #expect(tuplet.textSize == 1.5)
+
+        try assertCanonicalizes(input,
+                                to: input)
+    }
 }

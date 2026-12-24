@@ -53,9 +53,9 @@ let (score, diagnostics) = try GMNParser().parse(data)
 Unlike ABC (which has strict and loose parse modes), GMN has **a single parse
 mode**, with no equivalent of strict/loose: malformed input simply aborts.
 ``GMNParser/Diagnostic`` is reserved for forms GMN silently accepts rather
-than for error recovery: a vestigial
-`<n>` count on a rest or note name, or an unrecognized string escape passed
-through verbatim. Diagnostics are always returned, never thrown; each has a
+than for error recovery: a vestigial `<n>` count on a rest or note name, an
+unrecognized string escape passed through verbatim, or a duration of zero,
+which is discarded. Diagnostics are always returned, never thrown; each has a
 human-readable `message`:
 
 ```swift
@@ -81,12 +81,11 @@ do {
 
 A GMN variable declaration (`$seq = "a/4 \slur(b c2/2)";`) can carry a string
 whose content is itself GMN. The parser makes a **best-effort, one-time
-attempt** to parse a string-valued variable’s body into
-`GMNVariable.symbols` at the point of declaration, preserving omitted
-durations and octaves exactly as written. When the body isn’t GMN (a plain
-title string, for instance), `symbols` is `nil`. Splicing this stashed
-fragment in at each `$variable` reference is not implemented anywhere in
-IvorGMN.
+attempt** to parse a string-valued variable’s body into symbols at the
+point of declaration, preserving omitted durations and octaves exactly as
+written. When the body isn’t GMN (a plain title string, for instance), no
+symbols are kept. Splicing this stashed fragment in at each `$variable`
+reference is not implemented anywhere in IvorGMN.
 
 Such a variable is still perfectly usable **as a tag parameter**, which is how
 `$title = "My Song"` is meant to be read — substituted there by its declared
@@ -134,7 +133,7 @@ event or attachment. It performs three kinds of rewrite:
   promote to a typed payload; see [Repaired or reported](#Repaired-or-reported).
 
 Each ``GMNNormalizer/Change`` case — `canonicalizedTagName`,
-`renamedParameter`, `expandedVariableReference`, and the five `dropped…`
+`renamedParameter`, `expandedVariableReference`, and the six `dropped…`
 repairs — carries the affected tag name, so you can present a precise change
 log rather than just a count.
 
@@ -177,8 +176,8 @@ not mean what was intended. IvorGMN decides for itself how tolerant to be
 about that gap, so each such case lands in one of two places.
 
 **Repaired**, where the value is provably unread and dropping it changes
-nothing. A parameter the tag does not support (`checkExist`), any parameter on
-an `…End` tag, a raw identifier, a value the tag’s own reader would cast away,
+nothing. A parameter the tag does not support, any parameter on an
+`…End` tag, a raw identifier, a value the tag’s own reader would cast away,
 a unit on a slot that cannot carry one — ``GMNNormalizer`` drops each and
 records a ``GMNNormalizer/Change``, and the tag usually promotes as a result.
 
@@ -213,9 +212,10 @@ let data = try GMNFormatter().format(validated)
 
 If the score has not been validated, `format(_:)` throws
 ``GMNFormatter/Error/notValidated``. Because the lossless AST records exactly
-what was written — omitted durations and octaves stay omitted, tag names keep
-their round-trip-significant shape — `parse → normalize → validate → format`
-reproduces the original text (modulo settled whitespace canonicalization).
+what was written — omitted durations and octaves stay omitted, for instance —
+`parse → normalize → validate → format` preserves the meaning of the original
+text. It does not preserve the spelling: the output is in canonical form, so
+`c/4` comes back as `c*1/4`. See ``GMNFormatter`` for the rules.
 
 ## The AST model
 
@@ -331,9 +331,8 @@ score by hand, run it through the normalizer before expecting typed tags.
 
 Neither untyped lane is an error, and neither loses anything: an untyped tag
 round-trips through the formatter byte-for-byte as written. ``GMNValidator``
-has nothing to say about one that it does not say about a typed tag — its two
-issues are about a tag’s *body* against its ``GMNTag/RangeSetting``, and every
-issue it raises is fatal.
+checks both kinds of tag against the same templates, except that a name GMN
+does not reserve has no template and so is never reported.
 
 ## Building a score programmatically
 
@@ -372,17 +371,16 @@ An initializer is failable exactly when the node can settle the question alone:
 - **A vocabulary type whose spelling is constrained.** ``GMNTag/Name``,
   ``GMNTag/Ident``, ``GMNTag/Parameter/Name``, ``GMNVariable/Name``,
   ``GMNPitch/Octave``, ``GMNDuration/DotCount``.
-- **A structure with a shape rule.** ``GMNChord`` needs at least two segments,
-  and a ``GMNChord/Segment`` holds only notes and rests. ``GMNDuration``
-  refuses a non-positive numerator or denominator, and ``GMNTablature`` a
-  string outside `1...6`.
+- **A structure with a shape rule.** ``GMNChord`` needs at least one segment,
+  and a ``GMNChord/Segment`` at least one symbol and no nested chord.
+  ``GMNDuration`` refuses a zero time, numerator, or denominator,
+  and ``GMNTablature`` a string outside `1...6`.
 - **An untyped tag on the wrong lane.** ``GMNCustomTag`` requires a name GMN
   does *not* reserve, so it cannot be used as a general escape hatch;
   ``GMNReservedTag``, which holds the reserved names, cannot be constructed at
   all.
-- **A required parameter left out.** ``GMNPageFormat`` needs a named page or a
-  measured one, ``GMNTuplet`` needs its `format` unless it is a closing half,
-  and ``GMNArticulation`` needs a `type` when its kind is
+- **A required parameter left out.** ``GMNTuplet`` needs its `format`
+  unless it is a closing half, and ``GMNArticulation`` needs a `type` when its kind is
   ``GMNArticulation/Kind/bow`` — each because GMN itself requires it.
 - **A closing half carrying parameters.** A tag whose `span` is
   ``GMNTag/Span/end`` takes no parameters at all: it has nowhere to put one,
@@ -395,7 +393,7 @@ An initializer is failable exactly when the node can settle the question alone:
 Everything else is a *cross-node* invariant, and no initializer can see it:
 
 - **A variable reference resolving.** `GMNScore(variables: [], voices:
-  [GMNVoice(symbols: [.variable(“x”)])])` is constructible, normalizes,
+  [GMNVoice(symbols: [.variable("x")])])` is constructible, normalizes,
   validates, and reports `isValidated == true` — while the same score written
   as `[$x]` is refused by ``GMNParser``. Nothing downstream of the parser
   re-checks a reference, so this is the clearest case where hand-building

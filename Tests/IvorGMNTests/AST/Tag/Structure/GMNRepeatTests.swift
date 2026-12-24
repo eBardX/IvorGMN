@@ -69,6 +69,22 @@ extension GMNRepeatTests {
     }
 
     @Test
+    func roundTripsDisplayMeasNum() throws {
+        let input = "[\\repeatEnd<\"true\">]"
+
+        guard case let .repeatMark(repeatMark) = try normalizedTag(input)
+        else {
+            Issue.record("Expected repeat tag")
+            return
+        }
+
+        #expect(repeatMark.displayMeasNum == "true")
+
+        try assertCanonicalizes(input,
+                                to: input)
+    }
+
+    @Test
     func theKindIsNotASpan() throws {
         // `\repeatBegin` and `\repeatEnd` are two independent marks, not the
         // halves of one construct: `span(of:)` answers `.whole` for both.

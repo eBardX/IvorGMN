@@ -36,9 +36,9 @@ public import Foundation
 ///    as long as it occupies the next consecutive slot of the tag’s own
 ///    template, starting at slot 0. At the first gap — a slot with no
 ///    emitted value, whether the author omitted it or rule 5 dropped it —
-///    every remaining parameter is named. So `\tempo<"Allegro",120>` stays
-///    as written, while skipping `bpm` gives
-///    `\tempo<"Allegro",font="Times">`.
+///    every remaining parameter is named. So
+///    `\tempo<"Allegro","1/4=120">` stays as written, while skipping `bpm`
+///    gives `\tempo<"Allegro",font="Times">`.
 /// 3. **Declared order.** Parameters follow the tag’s own order, then any
 ///    common appearance parameters (`color`, `dx`, `dy`, `size`) in their
 ///    declared order.

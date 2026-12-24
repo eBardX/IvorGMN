@@ -35,6 +35,10 @@ extension GMNParser {
         /// The tablature token is malformed.
         case invalidTablature(Substring)
 
+        /// The numeric identifier written after a tag name is too large to
+        /// represent. The associated value is the whole tag name token.
+        case invalidTagIdent(Substring)
+
         /// A tag name is missing.
         case missingTagName
 
@@ -120,6 +124,9 @@ extension GMNParser.Error: EnhancedError {
 
         case let .invalidTablature(value):
             "Invalid tablature: ‘\(value)’"
+
+        case let .invalidTagIdent(value):
+            "Invalid tag identifier: ‘\(value)’"
 
         case .missingTagName:
             "Missing tag name"

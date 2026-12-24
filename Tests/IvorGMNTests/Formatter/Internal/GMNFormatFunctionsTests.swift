@@ -166,6 +166,14 @@ extension GMNFormatFunctionsTests {
     }
 
     @Test
+    func formatTag_ownParameterWinsOverAppearance() {
+        let color = GMNColor(color: "red",
+                             appearance: GMNTag.Appearance(color: "blue"))
+
+        #expect(formatTag(.color(color)) == "\\color<\"red\">")
+    }
+
+    @Test
     func formatTag_withIdent() {
         let tag = makeTag(makeTagName("tie"), ident: makeTagIdent(1))
 

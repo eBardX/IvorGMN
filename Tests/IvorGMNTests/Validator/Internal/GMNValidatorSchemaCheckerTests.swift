@@ -305,14 +305,12 @@ extension GMNValidatorSchemaCheckerTests {
 
     @Test
     func repairFirst_anInertParameterGoesBeforeRequirednessIsJudged() throws {
-        // `\accolade`'s `id` is required, and a string written there is inert
-        // — `ARStaff` is the only class that reads `id` under two types. So
-        // the drop is what *creates* the defect, and the order still has to
-        // be repair-then-judge: judging first would have accepted a tag
-        // guidolib reads as having no id at all (`GRAccolade.cpp:90–95`
-        // defaults it to `0`).
-        #expect(try issues("[\\accolade<id=\"brace\",range=\"1-2\"> c]")
-                == [.missingRequiredParameter(makeTagName("accolade"), "id")])
+        // `\octava`'s `i` is required, and a string written there is inert. So
+        // the drop is what *creates* the defect, and the order has to be
+        // repair-then-judge: judging first would accept a tag guidolib reads
+        // as having no `i` at all.
+        #expect(try issues("[\\octava<i=\"up\"> c]")
+                == [.missingRequiredParameter(makeTagName("octava"), "i")])
     }
 
     @Test

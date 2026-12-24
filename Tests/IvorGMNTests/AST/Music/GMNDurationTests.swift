@@ -86,6 +86,13 @@ extension GMNDurationTests {
     }
 
     @Test
+    func init_fraction_reducesToLowestTerms() {
+        #expect(makeDuration(2, 8) == makeDuration(1, 4))
+        #expect(makeDuration(6, 4) == makeDuration(3, 2))
+        #expect(makeDuration(4, 2) == makeDuration(2, 1))
+    }
+
+    @Test
     func init_fraction_success() throws {
         let duration = try #require(GMNDuration(numerator: 1,
                                                 denominator: 4))

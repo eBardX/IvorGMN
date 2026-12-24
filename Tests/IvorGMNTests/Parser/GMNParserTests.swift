@@ -637,12 +637,44 @@ extension GMNParserTests {
         #expect(value == "My Song")
     }
 
+    @Test(arguments: [("[g /16]", "[g/16]"),
+                      ("[c .. d]", "[c.. d]"),
+                      ("[c 2 d]", "[c2 d]"),
+                      ("[c # 1 * 3 / 8 . d]", "[c#1*3/8. d]"),
+                      ("[c * 500 ms d]", "[c*500ms d]"),
+                      ("[_ /4 c]", "[_/4 c]"),
+                      ("[s1:3: / 4 c]", "[s1:3:/4 c]"),
+                      ("[c\n/4 d]", "[c/4 d]")])
+    func parse_whitespaceWithinANote(_ spaced: String,
+                                     _ unspaced: String) throws {
+        #expect(try parse(spaced) == parse(unspaced))
+    }
+
+    @Test
+    func parse_windowsLineEndings() throws {
+        let input = "% comment\n[ c/4\n\\text<\"a\n b\"> d % more\n e ]\n"
+
+        #expect(try parse(input.replacingOccurrences(of: "\n", with: "\r\n")) == parse(input))
+    }
+
     @Test
     func pitch_accidentalForms() throws {
         let score = try parse("[ c# d## e& f&& g ]")
         let notes = try notes(score.voices[0].symbols)
 
         #expect(notes.map(\.pitch.accidental) == [.sharp, .doubleSharp, .flat, .doubleFlat, .omitted])
+    }
+
+    @Test(arguments: [("[fec/4d]", [.f, .e, .c, .d]),
+                      ("[fad]", [.fa, .d]),
+                      ("[cisd]", [.cis, .d]),
+                      ("[solsi]", [.sol, .si]),
+                      ("[c1e2]", [.c, .e])] as [(String, [GMNPitch.Name])])
+    func pitch_adjacentNotesNeedNoSpace(_ input: String,
+                                        _ expected: [GMNPitch.Name]) throws {
+        let notes = try notes(parse(input).voices[0].symbols)
+
+        #expect(notes.map(\.pitch.name) == expected)
     }
 
     @Test
@@ -931,6 +963,13 @@ extension GMNParserTests {
         }
 
         #expect(tablature.fret == "a b")
+    }
+
+    @Test
+    func tablature_fretWithDurationCharacters() throws {
+        // A fret may contain the characters that otherwise start a duration.
+        try assertCanonicalizes("[s1:1/2:/4 s2:a.b: s3:*:]",
+                                to: "[s1:1/2:*1/4 s2:a.b: s3:*:]")
     }
 
     @Test

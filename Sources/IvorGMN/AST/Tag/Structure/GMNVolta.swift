@@ -9,19 +9,21 @@ private import XestiTools
 // which calls `setAllowRange(0)`).
 //
 // The normalizer rewrites a parameter named `m` to `mark`, a 1.5.5-era
-// upgrade that survives from before this payload existed. It can still fire on
-// a hand-built tag — and when it does, the repaired tag promotes to this
-// payload — but it can never fire on parsed input at all: `guido.l:143` lexes
-// a bare `m` as a UNIT token unconditionally. Which is very likely why
-// guidolib renamed it.
+// upgrade that survives from before this payload existed, and the repaired tag
+// then promotes to this payload. guidolib itself can never read `m` here:
+// `guido.l:143` lexes a bare `m` as a UNIT token unconditionally, which is very
+// likely why it renamed the parameter. IvorGMN's tokenizer tells the two apart
+// (see `GMNTokenizer.regexUnit`), so `\volta<m="1.">` parses and is repaired.
 
 /// An ending bracket (`\volta`, `\voltaBegin`, `\voltaEnd`).
 ///
-/// The range form must carry a body; the `Begin`/`End` form is what a
-/// bodyless `\volta` becomes instead.
+/// The range form must carry a body. A passage written without one uses
+/// `\voltaBegin` and `\voltaEnd` instead.
 ///
-/// The bracket’s text can only be written positionally — `\volta<"1.">` —
-/// since `\volta<m="1.">` does not parse. The parameter is named `mark`.
+/// The bracket’s text is the `mark` parameter, so `\volta<"1.">` and
+/// `\volta<mark="1.">` are the same tag. `\volta<m="1.">` uses a deprecated
+/// name for it, which leaves the tag reserved until ``GMNNormalizer`` renames
+/// it.
 public struct GMNVolta {
 
     // MARK: Public Initializers

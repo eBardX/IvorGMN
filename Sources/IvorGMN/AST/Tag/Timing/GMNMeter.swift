@@ -24,7 +24,7 @@ public struct GMNMeter {
     /// - Parameter ident:           The numeric identifier written after this
     ///                              tag’s name. Defaults to `nil`.
     /// - Parameter type:            The meter itself.
-    /// - Parameter autoBarlines:    Whether bar lines are generated
+    /// - Parameter autoBarlines:    Whether barlines are generated
     ///                              automatically, as written, or `nil` if it
     ///                              was not written. Defaults to `nil`.
     /// - Parameter autoMeasuresNum: Where measure numbers are shown, as
@@ -67,7 +67,7 @@ public struct GMNMeter {
     // (`ARMeter.cpp:179`) and not on the `TagIsSet()` blocklist, which puts it
     // in the provisional bucket; the formatter takes the safe branch.
 
-    /// Whether bar lines are generated automatically (`autoBarlines`), as
+    /// Whether barlines are generated automatically (`autoBarlines`), as
     /// written, or `nil` if it was not written.
     public let autoBarlines: String?
 

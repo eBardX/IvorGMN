@@ -342,9 +342,9 @@ extension GMNTagPromoter {
         switch name.stringValue {
         case "accol",
              "accolade":
-            GMNAccolade(ident: ident,
-                        binding: binding,
-                        body: body).map { .accolade($0) }
+            .accolade(GMNAccolade(ident: ident,
+                                  binding: binding,
+                                  body: body))
 
         case "auto",
              "set":
@@ -408,9 +408,9 @@ extension GMNTagPromoter {
                                                _ body: [GMNSymbol]) -> GMNTag? {
         switch name.stringValue {
         case "pageFormat":
-            GMNPageFormat(ident: ident,
-                          binding: binding,
-                          body: body).map { .pageFormat($0) }
+            .pageFormat(GMNPageFormat(ident: ident,
+                                      binding: binding,
+                                      body: body))
 
         case "repeatBegin":
             .repeatMark(GMNRepeat(ident: ident,

@@ -24,8 +24,8 @@ extension GMNTag {
     ///
     /// ## Not every `position` parameter is a placement
     ///
-    /// `\symbol` also takes a `position`, but over a different vocabulary —
-    /// `top`, `bottom`, `bot`, `over` — so it does *not* use this type.
+    /// `\symbol` also takes a `position`, but over a different vocabulary,
+    /// so it does *not* use this type; see ``GMNGraphicSymbol/position``.
     ///
     /// ## The parse is not uniform
     ///
@@ -34,7 +34,7 @@ extension GMNTag {
     /// property of this type:
     ///
     /// - `\accent` and friends warn and fall back to the default, as do
-    ///   `\fingering`, `\harmony`, and `\trill` and friends.
+    ///   `\fingering` and `\trill` and friends.
     /// - `\fermata` tests only for `below`.
     /// - `\tuplet` is fully open: `below` means below, and **anything else at
     ///   all** means above.

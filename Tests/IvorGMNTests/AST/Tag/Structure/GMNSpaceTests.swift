@@ -36,6 +36,13 @@ extension GMNSpaceTests {
     }
 
     @Test
+    func init_fromBindingRequiresDistance() {
+        #expect(GMNSpace(ident: nil,
+                         binding: makeBinding("space"),
+                         body: []) == nil)
+    }
+
+    @Test
     func isRejectedWithoutTheRequiredDistance() {
         expectRejected("[\\space]",
                        .missingRequiredParameter(makeTagName("space"), "dd"))

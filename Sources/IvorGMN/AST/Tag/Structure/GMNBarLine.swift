@@ -29,8 +29,8 @@ public struct GMNBarLine {
 
     // MARK: Public Initializers
 
-    /// Creates a new barline with the provided identifier, kind, measure-
-    /// numbering options, appearance, and body.
+    /// Creates a new barline with the provided identifier, kind,
+    /// measure-numbering options, appearance, and body.
     ///
     /// - Parameter ident:           The numeric identifier written after this
     ///                              tag’s name. Defaults to `nil`.

@@ -44,6 +44,13 @@ extension GMNLyricsTests {
     }
 
     @Test
+    func init_fromBindingRequiresText() {
+        #expect(GMNLyrics(ident: nil,
+                          binding: makeBinding("lyrics"),
+                          body: []) == nil)
+    }
+
+    @Test
     func promotesTheWholeTemplate() throws {
         // The five slots are `text`, `dy`, `textformat`, `fsize`, `autopos` —
         // and `dy` lands in the appearance while `textformat` and `fsize` land

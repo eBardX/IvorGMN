@@ -50,3 +50,10 @@ internal func == (lhs: ParseTablatureResult?,
     && lhs?.fret.value == rhs?.fret.value
     && lhs?.tabString == rhs?.tabString
 }
+
+// swiftlint:disable:next static_operator
+internal func == (lhs: SplitTagNameIdentResult?,
+                  rhs: SplitTagNameIdentResult?) -> Bool {
+    lhs?.ident == rhs?.ident
+    && lhs?.name == rhs?.name
+}

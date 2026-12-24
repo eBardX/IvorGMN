@@ -88,6 +88,12 @@ public struct GMNGraphicSymbol {
 
     // **Non-omissible, proven** — read without a default, like `height`
     // (`ARSymbol.cpp:43–47`).
+    //
+    // guidolib documents a fourth value, `over`, and calls it the default
+    // (`ARSymbol.h:38`), but never tests for it: `GRSymbol.cpp:185–190` checks
+    // only `top`, `bot`, and `bottom`, so `over` is drawn in the middle like
+    // any other unrecognized value. So is `mid`, the default the template
+    // actually declares.
 
     /// Where the graphic sits relative to the staff (`position`), or `nil` if
     /// none was written.
